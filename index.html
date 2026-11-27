@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khang Phan — Software Engineer</title>
+<meta name="description" content="Khang Phan, senior full-stack engineer in Ho Chi Minh City. Building scalable web apps and AI-powered tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo">kp<span>.</span></a>
+  <nav>
+    <a href="#ai">AI</a><a href="#skills">Skills</a><a href="#work">Work</a>
+    <a href="#projects">Projects</a><a href="#future">Next</a>
+    <a href="#contact" class="pill">Say hi</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow mono"><i class="dot"></i> Ho Chi Minh City · open to interesting problems</p>
+    <h1>I build software that<br>scales — and now <em>software that thinks</em>.</h1>
+    <p class="lead">Khang Phan. Senior full-stack engineer with 5+ years shipping React, Rails and Node.js systems used by 100,000+ people a day. Lately I spend nights wiring AI agents into real workflows.</p>
+    <div class="cta">
+      <a href="#projects" class="btn primary">See what I've built</a>
+      <a href="https://www.linkedin.com/in/khang-phan-8997kp" class="btn" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <ul class="stats">
+      <li><b data-count="5" data-suffix="+">0</b><span>years engineering</span></li>
+      <li><b data-count="100" data-suffix="k+">0</b><span>daily active users</span></li>
+      <li><b data-count="90" data-suffix="%+">0</b><span>unit test coverage</span></li>
+      <li><b data-count="20" data-suffix="+">0</b><span>repos migrated</span></li>
+    </ul>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>React</span><span>TypeScript</span><span>Ruby on Rails</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Playwright</span><span>Gemini</span><span>WebSocket</span><span>WebRTC</span><span>Spring Boot</span><span>Sidekiq</span>
+      <span>React</span><span>TypeScript</span><span>Ruby on Rails</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Playwright</span><span>Gemini</span><span>WebSocket</span><span>WebRTC</span><span>Spring Boot</span><span>Sidekiq</span>
+    </div>
+  </div>
+
+  <section id="ai" class="split">
+    <div class="reveal">
+      <p class="eyebrow mono">01 — Why AI</p>
+      <h2>Tools should meet you where you are.</h2>
+    </div>
+    <div class="reveal prose">
+      <p>I've spent years on the hard, unglamorous parts of software: query plans, background jobs, design systems, flaky tests. AI is the first technology that changes <em>how</em> all of that gets done, not just what we build.</p>
+      <p>That's why I built <b>System Relay Agent</b>: a mission-control PWA for a persistent Gemini coding agent running on my own server. Review diffs, answer the agent's questions and ship code from an iPad on the sofa, with no desktop IDE and no fragile SSH session.</p>
+      <p>I'm convinced the next decade belongs to engineers who treat agents as teammates: scoped, observable, and always reviewable.</p>
+    </div>
+  </section>
+
+  <section class="feature reveal">
+    <div class="card relay">
+      <div class="relay-text">
+        <p class="eyebrow mono">Flagship · AI application</p>
+        <h3>System Relay Agent</h3>
+        <p>Mobile-first remote control surface for a server-side Gemini agent. Private by design over Tailscale, resilient streaming that survives network switches, workspace confined at the OS level.</p>
+        <ul class="tags"><li>Hono</li><li>React</li><li>SQLite</li><li>Gemini ACP</li><li>Tailscale</li><li>Docker</li></ul>
+        <a class="link" href="https://github.com/kp8997/system-relay-agent" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="term mono" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>relay — agent session</span></div>
+        <pre id="term"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="reveal">
+      <p class="eyebrow mono">02 — Skills</p>
+      <h2>Full stack, with depth where it counts.</h2>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><h4>Backend</h4><p>Ruby on Rails, Grape, Node.js, Express, Spring Boot. REST design, JWT/OAuth2, Sidekiq, WebSocket, microservices.</p></article>
+      <article class="card reveal"><h4>Front-end</h4><p>React 18, TypeScript, Redux Toolkit, SSR/CSR, memoization and bundle profiling, design systems.</p></article>
+      <article class="card reveal"><h4>Data</h4><p>PostgreSQL transactions, indexing, partitioning, concurrency control, Liquibase migrations.</p></article>
+      <article class="card reveal"><h4>System design</h4><p>Replication, sharding, caching, CDN, CAP/ACID trade-offs, observability and resilience.</p></article>
+      <article class="card reveal"><h4>Quality</h4><p>Jest, RSpec, Supertest, Playwright E2E, CI/CD on GitHub Actions. Fewer regressions, calmer releases.</p></article>
+      <article class="card reveal accent"><h4>AI engineering</h4><p>LLM APIs (Gemini), agent protocols, streaming UX, permission and sandbox design for coding agents.</p></article>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="reveal">
+      <p class="eyebrow mono">03 — Experience</p>
+      <h2>Where I've shipped.</h2>
+    </div>
+    <ol class="timeline">
+      <li class="reveal"><time class="mono">Dec 2022 — Feb 2026</time><h4>Employment Hero</h4>
+        <p>Built frontend-core for an HR platform with 100,000+ daily users and 15+ component libraries at 90%+ coverage. Architected high-throughput Rails/Grape APIs with Sidekiq and tuned PostgreSQL. Wrote AST codemods (jscodeshift, Recast) that cut migration effort ~40% across 20+ repos. Playwright pipelines reduced UI regressions 25%. Extended to mobile with React Native.</p></li>
+      <li class="reveal"><time class="mono">Oct — Dec 2022</time><h4>BridgeTek</h4>
+        <p>Full-stack resource management platforms with Node.js, Express, Angular, WebSocket and JWT.</p></li>
+      <li class="reveal"><time class="mono">Dec 2020 — Sep 2022</time><h4>OPSWAT</h4>
+        <p>Electron installers, a real-time Node.js broker for microservices, PXE remote-boot dashboards, and a React/SCSS refactor that trimmed bundles by 30%.</p></li>
+      <li class="reveal"><time class="mono">Jun — Nov 2020</time><h4>WOSS</h4>
+        <p>Front-end architecture for a high-traffic media product with React, SCSS, custom animation and Redux Saga.</p></li>
+      <li class="reveal"><time class="mono">May 2019 — May 2020</time><h4>MWG · R2Y</h4>
+        <p>Custom CMS site with sub-2s loads, plus C#.NET MVC work on major retail e-commerce platforms.</p></li>
+    </ol>
+  </section>
+
+  <section id="projects">
+    <div class="reveal">
+      <p class="eyebrow mono">04 — Projects</p>
+      <h2>Things I made because I wanted them to exist.</h2>
+    </div>
+    <div class="grid two">
+      <article class="card reveal"><h4>English Lexi Root</h4>
+        <p>Vocabulary platform using spaced repetition and morphemic analysis. Node.js / Spring Boot, PostgreSQL + Liquibase, Docker on Oracle Cloud, with Gemini generating etymologies at low latency.</p></article>
+      <article class="card reveal"><h4>Gomoku (Caro)</h4>
+        <p>Real-time multiplayer board game with live matchmaking. WebSockets and WebRTC for near-zero-latency moves, JWT sessions, game history in PostgreSQL.</p>
+        <a class="link" href="https://github.com/kp8997/gomoku-game" target="_blank" rel="noopener">View on GitHub →</a></article>
+    </div>
+  </section>
+
+  <section id="video" class="reveal">
+    <p class="eyebrow mono">Watch</p>
+    <h2>The story in 90 seconds.</h2>
+    <!-- To add your video: set data-src to a YouTube/Vimeo embed URL, or put <video src="assets/intro.mp4"> inside .video -->
+    <div class="video" id="video-slot" data-src="">
+      <div class="placeholder"><span class="play"></span><p class="mono">Marketing video coming soon</p></div>
+    </div>
+  </section>
+
+  <section id="future" class="split">
+    <div class="reveal">
+      <p class="eyebrow mono">05 — What's next</p>
+      <h2>Where the AI work goes from here.</h2>
+    </div>
+    <ul class="roadmap reveal">
+      <li><b>Multi-agent orchestration</b><span>Agents that hand off work to each other over RPC, with a human approving at the seams.</span></li>
+      <li><b>Skills marketplace</b><span>One-tap install of skills and configuration across different agent CLIs.</span></li>
+      <li><b>Knowledge library</b><span>Search and reasoning over uploaded documents, tied back into coding sessions.</span></li>
+      <li><b>Voice &amp; offline-first</b><span>Dictate tasks, review diffs offline, sync when the network returns.</span></li>
+      <li><b>Learning products</b><span>Bring LLM-driven personalization to Lexi Root and beyond.</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <h2>Let's build something.</h2>
+    <a class="big" href="https://www.linkedin.com/in/khang-phan-8997kp" target="_blank" rel="noopener">Say hello on LinkedIn</a>
+    <p class="mono">B.Eng. Networking &amp; Telecom, UIT-VNU · IELTS 6.0 · TOEIC 725</p>
+    <div class="cta"><a class="btn" href="https://github.com/kp8997" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/khang-phan-8997kp" target="_blank" rel="noopener">LinkedIn</a></div>
+  </section>
+</main>
+<footer><span class="mono">© <span id="yr"></span> Khang Phan</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
