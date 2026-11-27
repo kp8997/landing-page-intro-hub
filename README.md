@@ -42,7 +42,6 @@ A full-stack real-time multiplayer Gomoku (Five in a Row) web game designed with
 - **Tech Stack**: Java 21, Spring Boot, PostgreSQL, Liquibase, React, TypeScript, Tailwind CSS, Framer Motion, Docker Compose.
 
 ### More Explorations
-- **[Comprehensive System](https://github.com/kp8997/comprehensive-system)** — Practicing system design, data structures, and core language concepts.
 - **[Comprehensive PostgreSQL](https://github.com/kp8997/comprehensive-postgresql)** — Deep-dive exercises and patterns in PostgreSQL.
 - **[Java Master Comprehensive](https://github.com/kp8997/java-master-comprehensive)** — Hands-on exploration of the Java and Spring ecosystem.
 
