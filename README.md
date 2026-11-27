@@ -59,5 +59,5 @@ A full-stack real-time multiplayer Gomoku (Five in a Row) web game designed with
 ## Connect
 
 - **GitHub**: [github.com/kp8997](https://github.com/kp8997)
-- **Linkedin**: [Khang](www.linkedin.com/in/khang-phan-8997kp)
+- **Linkedin**: [Khang](https://linkedin.com/in/khang-phan-8997kp)
 - **Location**: Ho Chi Minh City, Vietnam
