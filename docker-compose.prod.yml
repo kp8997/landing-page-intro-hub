@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: intro-hub
+    restart: always
+    # Bound to localhost only; the host Nginx reverse-proxies to it (same as ruby-wogi-practice).
+    # Set BIND_ADDR=0.0.0.0 in ~/landing-page-intro-hub/.env to expose it directly instead.
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${APP_PORT:-8081}:80"
