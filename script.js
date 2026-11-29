@@ -32,6 +32,7 @@ const lines = [
   ['m', '? permission: run pnpm test'],
   ['m', '> approved from iPad'],
   ['a', '✓ tests passed · committed'],
+  ['a', '✓ screenshots + video → Google Drive'],
 ];
 const term = document.getElementById('term');
 if (term) {

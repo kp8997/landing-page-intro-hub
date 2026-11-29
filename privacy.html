@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — System Relay Agent</title>
+<meta name="description" content="How System Relay Agent, Khang Phan's personal self-hosted developer tool, uses Google Drive data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a href="index.html" class="logo">Khang Phan</a>
+  <nav>
+    <a href="index.html#system-relay-agent">System Relay Agent</a><a href="terms">Terms</a>
+    <a href="index.html" class="pill">Portfolio</a>
+  </nav>
+</header>
+
+<main class="legal">
+  <p class="eyebrow mono">System Relay Agent</p>
+  <h1>Privacy Policy</h1>
+  <p class="updated mono">Last updated: 30 November 2026</p>
+
+  <p><a href="index.html#system-relay-agent">System Relay Agent</a> is a personal, self-hosted developer tool built and run by Khang Phan. It runs on his own private server and is not offered as a public service. The only Google account that signs in to it is his own.</p>
+
+  <h2>Google user data the app accesses</h2>
+  <p>With the account owner's permission, the app requests one Google Drive scope: <code>https://www.googleapis.com/auth/drive.file</code>. This scope only lets the app see and manage files and folders that the app itself creates. It cannot read, list, change or delete any other file in the Drive.</p>
+
+  <h2>How the data is used</h2>
+  <p>When an AI coding task finishes, the app runs automated browser tests and records screenshots and short videos of the result. It then:</p>
+  <ul>
+    <li>creates a <code>system-relay-agent/agent-media</code> folder in the owner's Google Drive, with one sub-folder per day and task;</li>
+    <li>uploads those screenshots and videos into it;</li>
+    <li>keeps the Drive file IDs and links so the media can be found again from the task history.</li>
+  </ul>
+  <p>The app does not use Google user data for any other purpose.</p>
+
+  <h2>Storage and security</h2>
+  <p>The OAuth refresh token and the stored Drive links are kept only on the owner's private server, which is reachable only over a private Tailscale network. All traffic to Google uses HTTPS. The token is never given to the AI coding agent, to its sandbox, to analytics services or to any third party.</p>
+
+  <h2>Sharing</h2>
+  <p>Google user data is not sold, shared or transferred to anyone. It is not used for advertising, and it is not used to develop, improve or train AI or machine-learning models.</p>
+
+  <h2>Limited Use</h2>
+  <p>System Relay Agent's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>Local copies of screenshots and videos on the server are deleted automatically after 14 days.</li>
+    <li>Files uploaded to Google Drive stay there until the account owner deletes them.</li>
+    <li>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. After that the stored token stops working immediately.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be published on this page with a new "Last updated" date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: message Khang Phan on <a href="https://www.linkedin.com/in/khang-phan-8997kp" target="_blank" rel="noopener">LinkedIn</a>, or use the support email shown on the app's Google sign-in screen.</p>
+</main>
+
+<footer><span class="mono">© 2026 Khang Phan</span><span class="mono legal-links"><a href="index.html">Portfolio</a> · <a href="terms">Terms</a></span></footer>
+</body>
+</html>

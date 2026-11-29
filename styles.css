@@ -93,7 +93,23 @@ background:linear-gradient(var(--bg),transparent);backdrop-filter:blur(6px)}
 .big{display:block;font:italic clamp(1.6rem,5vw,3.4rem) var(--serif);color:var(--ac);margin:1rem 0}
 .big:hover{text-decoration:underline}
 .contact .mono{color:var(--mut);margin-bottom:2rem}.contact .cta{justify-content:center}
-footer{text-align:center;padding:2rem;color:var(--mut);border-top:1px solid var(--line)}
+footer{text-align:center;padding:2rem;color:var(--mut);border-top:1px solid var(--line);display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.5rem}
+.legal-links a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}.legal-links a:hover{color:var(--ac)}
+.relay-text p+p{margin-top:.9rem}
+.relay-proof{font-size:.95rem}
+.relay-proof code{font-family:var(--mono);font-size:.82em;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.05rem .35rem}
+
+/* Legal pages (privacy.html, terms.html) */
+.legal{max-width:720px;margin:0 auto;padding:9rem 1.5rem 5rem}
+.legal h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:.8rem}
+.legal .updated{color:var(--mut);margin-bottom:3rem}
+.legal h2{font-size:1.5rem;margin:2.6rem 0 .8rem}
+.legal p,.legal li{color:var(--mut)}
+.legal p+p{margin-top:.9rem}
+.legal ul{padding-left:1.2rem;margin-top:.6rem}.legal li{margin-bottom:.4rem}
+.legal b{color:var(--tx);font-weight:500}
+.legal a{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+.legal code{font-family:var(--mono);font-size:.85em;color:var(--tx);overflow-wrap:anywhere}
 
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}

@@ -58,13 +58,14 @@
     </div>
   </section>
 
-  <section class="feature reveal">
+  <section id="system-relay-agent" class="feature reveal">
     <div class="card relay">
       <div class="relay-text">
         <p class="eyebrow mono">Flagship · AI application</p>
         <h3>System Relay Agent</h3>
         <p>Mobile-first remote control surface for a server-side Gemini agent. Private by design over Tailscale, resilient streaming that survives network switches, workspace confined at the OS level.</p>
-        <ul class="tags"><li>Hono</li><li>React</li><li>SQLite</li><li>Gemini ACP</li><li>Tailscale</li><li>Docker</li></ul>
+        <p class="relay-proof">Agents check their own work: when a task finishes, headless Playwright records screenshots and video of the change, and the relay files them in my Google Drive with a least-privilege <code>drive.file</code> scope, so every change comes with visual proof I can review from my phone.</p>
+        <ul class="tags"><li>Hono</li><li>React</li><li>SQLite</li><li>Gemini ACP</li><li>Playwright</li><li>Google Drive API</li><li>Tailscale</li><li>Docker</li></ul>
         <a class="link" href="https://github.com/kp8997/system-relay-agent" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="term mono" aria-hidden="true">
@@ -209,7 +210,7 @@
     <div class="cta"><a class="btn" href="https://github.com/kp8997" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/khang-phan-8997kp" target="_blank" rel="noopener">LinkedIn</a></div>
   </section>
 </main>
-<footer><span class="mono">© <span id="yr"></span> Khang Phan</span></footer>
+<footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy">Privacy</a> · <a href="terms">Terms</a></span></footer>
 <script src="script.js"></script>
 </body>
 </html>

@@ -27,6 +27,9 @@ jobs:
             [ "$code" = "200" ] || exit 1
           done
           curl -fs http://localhost:8080/ | grep -q "<title>"
+          # Extensionless legal URLs (used on the Google OAuth consent screen) must not fall back to index.html
+          curl -fs http://localhost:8080/privacy | grep -q "Privacy Policy"
+          curl -fs http://localhost:8080/terms | grep -q "Terms of Service"
 
       - name: Show container logs
         if: always()
