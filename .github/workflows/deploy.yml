@@ -21,7 +21,7 @@ jobs:
         run: |
           docker run -d --name intro-hub -p 8080:80 intro-hub:ci
           for i in $(seq 1 10); do curl -fs http://localhost:8080/ >/dev/null && break; sleep 1; done
-          for path in / /index.html /styles.css /script.js; do
+          for path in / /index.html /styles.css /script.js /experience.html /experience.css /experience.js; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || exit 1

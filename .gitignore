@@ -1,2 +1,5 @@
 .DS_Store
 .env
+.impeccable/review/
+.impeccable/hook.cache.json
+.impeccable/mocks/
