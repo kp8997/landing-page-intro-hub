@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" href="lab/frames/mug-00.svg" as="image">
+<link rel="preload" href="lab/frames/tablet-graphite-00.svg" as="image">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="frontend.css">
 </head>
@@ -36,7 +36,7 @@
     </div>
     <figure class="fe-spin">
       <div class="mini-stage">
-        <canvas id="fe-canvas" tabindex="0" aria-label="360 degree view of a ceramic mug. Drag or use the arrow keys to turn it; plus and minus to zoom."></canvas>
+        <canvas id="fe-canvas" tabindex="0" aria-label="360 degree view of a graphite tablet showing System Relay Agent. Drag or use the arrow keys to turn it; plus and minus to zoom."></canvas>
         <span class="mini-hint mono" id="fe-hint" aria-hidden="true">Drag me</span>
       </div>
       <figcaption class="mono">The 360° viewer from the lab: Canvas, coarse-to-fine preloading, inertia, pinch zoom.</figcaption>
@@ -143,9 +143,9 @@
 <footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
 <script src="script.js"></script>
 <script type="module">
-  import { Spin, mugFrames } from './lab/spin.js';
+  import { Spin, deviceFrames } from './lab/spin.js';
   const canvas = document.getElementById('fe-canvas');
-  new Spin(canvas, { frames: mugFrames(), autoplay: true });
+  new Spin(canvas, { frames: deviceFrames('tablet', 'graphite'), autoplay: true });
   canvas.addEventListener('pointerdown', () => document.getElementById('fe-hint').classList.add('gone'), { once: true });
 </script>
 </body>

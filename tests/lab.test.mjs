@@ -5,7 +5,8 @@ import {
   wrap, preloadOrder, nearestLoaded, clampView, zoomAt, columnsFor, visibleRows, pagesFor, withRetry, formatBytes, frameToDegrees,
 } from '../lab/core.js';
 import { crc32, createZip } from '../lab/zip.js';
-import { assetAt, matchingIds, query, TOTAL, FRAMES } from '../lab/mock-api.js';
+import { assetAt, matchingIds, query, TOTAL, FRAMES, CATEGORIES, FINISHES } from '../lab/mock-api.js';
+import { existsSync } from 'node:fs';
 
 test('wrap keeps indices on the ring', () => {
   assert.equal(wrap(-1, 36), 35);
@@ -104,15 +105,22 @@ test('mock API is deterministic, filters and pages consistently', async () => {
   assert.equal(all.total, TOTAL);
   assert.equal(all.items.length, 5);
 
-  const ids = matchingIds({ type: 'Turntable', material: 'Sage' });
+  const ids = matchingIds({ category: 'Tablet', finish: 'Graphite', type: 'Turntable' });
   assert.ok(ids.length > 0 && ids.length < TOTAL);
   for (const id of ids.subarray(0, 200)) {
     const a = assetAt(id);
+    assert.equal(a.category, 'Tablet');
+    assert.equal(a.finish, 'Graphite');
     assert.equal(a.type, 'Turntable');
-    assert.equal(a.material, 'Sage');
+    assert.match(a.model, /^Slate/);
   }
-  const page2 = await query({ type: 'Turntable', material: 'Sage', offset: 60, limit: 60 }, { latency: [0, 0] });
+  const page2 = await query({ category: 'Tablet', finish: 'Graphite', type: 'Turntable', offset: 60, limit: 60 }, { latency: [0, 0] });
   assert.equal(page2.items[0].id, ids[60]);
+
+  // every category and finish shows up across the catalogue
+  const seen = new Set();
+  for (let i = 0; i < 500; i++) { const a = assetAt(i); seen.add(a.category); seen.add(a.finish); }
+  for (const v of [...CATEGORIES, ...FINISHES]) assert.ok(seen.has(v), v);
 
   const sku = await query({ q: 'ph-100042' }, { latency: [0, 0] });
   assert.equal(sku.items[0].id, 42);
@@ -121,6 +129,13 @@ test('mock API is deterministic, filters and pages consistently', async () => {
   const pending = query({}, { signal: ac.signal, latency: [50, 50] });
   ac.abort();
   await assert.rejects(pending, { name: 'AbortError' });
+});
+
+test('every device and finish the API can return has all 36 rendered frames', () => {
+  for (const c of CATEGORIES) for (const f of FINISHES) for (let i = 0; i < FRAMES; i++) {
+    const file = `lab/frames/${c.toLowerCase()}-${f.toLowerCase()}-${String(i).padStart(2, '0')}.svg`;
+    assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file);
+  }
 });
 
 test('formatBytes', () => {

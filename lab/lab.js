@@ -1,15 +1,44 @@
 // Product Media Lab page: wires the 360° viewer, the virtual library and the ZIP export.
-import { Spin, mugFrames } from './spin.js';
+import { Spin, deviceFrames, DEVICES, FINISHES as FINISH_KEYS } from './spin.js';
 import { columnsFor, visibleRows, pagesFor, withRetry, formatBytes, abortError } from './core.js';
-import { query, MATERIALS, TYPES, MATERIAL_HUE } from './mock-api.js';
+import { query, CATEGORIES, FINISHES, TYPES } from './mock-api.js';
 import { createZip } from './zip.js';
 
 const $ = id => document.getElementById(id);
-const FRAMES = mugFrames();
 const fmt = new Intl.NumberFormat('en');
 // Escape anything that goes into innerHTML. Mock data is ours today; real API data won't be.
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const tint = m => `hue-rotate(${MATERIAL_HUE[m] ?? 0}deg)${m === 'Ink' ? ' saturate(.6) brightness(.8)' : ''}`;
+const frameUrl = a => `lab/frames/${a.category.toLowerCase()}-${a.finish.toLowerCase()}-${String(a.frame).padStart(2, '0')}.svg`;
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/**
+ * A row of buttons that behaves as one radio group: one tab stop, arrow keys move and select.
+ * render(button, value) can decorate each button (for example a colour swatch).
+ */
+function radioGroup(root, values, { get, set, label = v => v, render }) {
+  const btns = values.map(v => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.v = v; b.setAttribute('role', 'radio');
+    b.textContent = label(v);
+    render?.(b, v);
+    b.addEventListener('click', () => { if (get() !== v) { set(v); sync(); } });
+    root.append(b);
+    return b;
+  });
+  const sync = () => btns.forEach(b => {
+    const on = b.dataset.v === get();
+    b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1;
+  });
+  root.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const i = btns.findIndex(b => b.dataset.v === get()), n = btns.length, next = btns[(i + d + n) % n];
+    next.click(); next.focus();
+  });
+  sync();
+  return sync;
+}
 
 /* ================= 360° viewer ================= */
 {
@@ -21,15 +50,24 @@ const tint = m => `hue-rotate(${MATERIAL_HUE[m] ?? 0}deg)${m === 'Ink' ? ' satur
     l.setAttribute('x2', 100 + 88 * Math.cos(a)); l.setAttribute('y2', 100 + 88 * Math.sin(a));
     ticks.append(l); tickEls.push(l);
   }
-  let current = 0;
+  let current = 0, doneTimer;
+  const pick = { device: 'phone', finish: 'silver' };
+
+  const resetLoad = () => {
+    clearTimeout(doneTimer);
+    tickEls.forEach(t => t.classList.remove('on'));
+    $('stage-load').classList.remove('done');
+    $('load-n').textContent = '0 / 36';
+    $('load-bar').style.transform = 'scaleX(0)';
+  };
 
   const spin = new Spin($('spin-canvas'), {
-    frames: FRAMES, autoplay: true,
+    frames: deviceFrames(pick.device, pick.finish), autoplay: true,
     onProgress(done, total, i, ok) {
       if (ok) tickEls[i].classList.add('on');
       $('load-n').textContent = `${done} / ${total}`;
       $('load-bar').style.transform = `scaleX(${done / total})`;
-      if (done === total) setTimeout(() => $('stage-load').classList.add('done'), 500);
+      if (done === total) doneTimer = setTimeout(() => $('stage-load').classList.add('done'), 500);
     },
     onError(failed) { $('load-n').textContent = `${failed} frame${failed > 1 ? 's' : ''} failed to load`; },
     onChange({ frame, degrees, scale }) {
@@ -40,6 +78,18 @@ const tint = m => `hue-rotate(${MATERIAL_HUE[m] ?? 0}deg)${m === 'Ink' ? ' satur
     onSettle({ degrees, scale }) { $('spin-live').textContent = `${degrees} degrees, zoom ${scale.toFixed(1)} times`; },
   });
   tickEls[0].classList.add('cur');
+
+  const swap = () => {
+    resetLoad();
+    spin.setFrames(deviceFrames(pick.device, pick.finish));
+    $('spin-canvas').setAttribute('aria-label', `360 degree view of a ${pick.finish} ${pick.device}. Drag or use the arrow keys to turn it; plus and minus to zoom.`);
+    $('spin-live').textContent = `${cap(pick.finish)} ${pick.device}`;
+  };
+  radioGroup($('pick-device'), DEVICES, { get: () => pick.device, set: v => { pick.device = v; swap(); }, label: cap });
+  radioGroup($('pick-finish'), FINISH_KEYS, {
+    get: () => pick.finish, set: v => { pick.finish = v; swap(); }, label: cap,
+    render: (b, v) => b.prepend(Object.assign(document.createElement('i'), { className: `sw sw-${v}` })),
+  });
 
   $('spin-canvas').addEventListener('pointerdown', () => $('stage-hint').classList.add('gone'), { once: true });
   document.querySelectorAll('.tools button').forEach(b => b.addEventListener('click', () => {
@@ -55,42 +105,27 @@ const tint = m => `hue-rotate(${MATERIAL_HUE[m] ?? 0}deg)${m === 'Ink' ? ' satur
 const PAGE = 60, GAP = 12, MIN_CELL = 168, CAPTION = 62, MAX_SELECT = 60;
 const scroller = $('grid-scroll'), grid = $('vgrid');
 const params = new URLSearchParams(location.search);
-const filter = { q: params.get('q') || '', type: params.get('type') || '', material: params.get('material') || '' };
+const FILTER_KEYS = ['q', 'category', 'finish', 'type'];
+const filter = Object.fromEntries(FILTER_KEYS.map(k => [k, params.get(k) || '']));
 const selected = new Map();
 let total = 0, pages = new Map(), ctrl = null, cols = 1, cellW = MIN_CELL, rowH = MIN_CELL + CAPTION;
 const cells = new Map(); // index -> element
 
 // Controls
 $('q').value = filter.q;
-const typeChips = ['', ...TYPES].map(t => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.textContent = t || 'All'; b.dataset.v = t;
-  b.setAttribute('role', 'radio');
-  b.addEventListener('click', () => { filter.type = t; syncChips(); refetch(); });
-  $('types').append(b);
-  return b;
-});
-const syncChips = () => typeChips.forEach(b => {
-  const on = b.dataset.v === filter.type;
-  b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1;
-});
-$('types').addEventListener('keydown', e => {
-  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-  if (!d) return;
-  e.preventDefault();
-  const i = typeChips.findIndex(b => b.dataset.v === filter.type), n = typeChips.length;
-  typeChips[(i + d + n) % n].click(); typeChips[(i + d + n) % n].focus();
-});
-syncChips();
-MATERIALS.forEach(m => $('material').append(new Option(m, m)));
-$('material').value = filter.material;
-$('material').addEventListener('change', e => { filter.material = e.target.value; refetch(); });
+radioGroup($('types'), ['', ...CATEGORIES], { get: () => filter.category, set: v => { filter.category = v; refetch(); }, label: v => v || 'All' });
+FINISHES.forEach(m => $('finish').append(new Option(m, m)));
+TYPES.forEach(m => $('atype').append(new Option(m, m)));
+$('finish').value = filter.finish;
+$('atype').value = filter.type;
+$('finish').addEventListener('change', e => { filter.finish = e.target.value; refetch(); });
+$('atype').addEventListener('change', e => { filter.type = e.target.value; refetch(); });
 let debounce;
 $('q').addEventListener('input', e => { clearTimeout(debounce); debounce = setTimeout(() => { filter.q = e.target.value.trim(); refetch(); }, 220); });
 
 function writeUrl() {
   const p = new URLSearchParams();
-  for (const k of ['q', 'type', 'material']) if (filter[k]) p.set(k, filter[k]);
+  for (const k of FILTER_KEYS) if (filter[k]) p.set(k, filter[k]);
   const qs = p.toString();
   history.replaceState(null, '', `${location.pathname}${qs ? '?' + qs : ''}${location.hash}`);
 }
@@ -164,7 +199,7 @@ function cell(a) {
   d.classList.toggle('picked', selected.has(a.id));
   d.innerHTML = `
     <button type="button" class="open" aria-label="Preview ${esc(a.name)}, ${esc(a.type)}, ${esc(a.sku)}">
-      <span class="thumb"><img alt="" loading="lazy" decoding="async" width="160" height="160" src="${FRAMES[a.frame]}" style="filter:${tint(a.material)}"></span>
+      <span class="thumb"><img alt="" loading="lazy" decoding="async" width="160" height="160" src="${frameUrl(a)}"></span>
       <span class="cap"><b>${esc(a.name)}</b><span class="mono">${esc(a.sku)} · ${esc(a.type)}</span></span>
     </button>
     <label class="pick"><input type="checkbox" ${selected.has(a.id) ? 'checked' : ''} aria-label="Select ${esc(a.sku)} for download"></label>`;
@@ -213,14 +248,13 @@ function openPreview(a) {
   pvAsset = a; pvOpener = document.activeElement;
   $('pv-sku').textContent = `${a.sku} · ${a.client}`;
   $('pv-name').textContent = a.name;
-  $('pv-meta').innerHTML = [['Type', a.type], ['Material', a.material], ['Angle', `${a.frame * 10}°`], ['Source file', formatBytes(a.bytes)]]
+  $('pv-meta').innerHTML = [['Device', a.category], ['Type', a.type], ['Finish', a.finish], ['Angle', `${a.frame * 10}°`], ['Source file', formatBytes(a.bytes)]]
     .map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   syncPvButton();
   const cv = $('pv-canvas');
-  cv.style.filter = tint(a.material);
   dlg.showModal();
   pvSpin?.destroy();
-  pvSpin = new Spin(cv, { frames: FRAMES, start: a.frame });
+  pvSpin = new Spin(cv, { frames: deviceFrames(a.category.toLowerCase(), a.finish.toLowerCase()), start: a.frame });
   cv.focus();
 }
 function syncPvButton() { $('pv-select').textContent = selected.has(pvAsset.id) ? 'Remove from download' : 'Add to download'; }
@@ -274,11 +308,11 @@ async function runExport(assets) {
     while (queue.length && !signal.aborted) {
       const a = queue.shift();
       try {
-        const data = await withRetry(() => fetchBytes(FRAMES[a.frame], { signal, flaky, onBytes: k => { bytes += k; update(); } }), {
+        const data = await withRetry(() => fetchBytes(frameUrl(a), { signal, flaky, onBytes: k => { bytes += k; update(); } }), {
           retries: 2, baseDelay: 350, signal,
           onRetry: (n, err) => { $('ex-status').textContent = `${a.sku}: ${err.message}. Retrying (${n} of 2)…`; },
         });
-        files.push({ name: `${a.sku}_${slug(a.product)}_${slug(a.material)}_${String(a.frame * 10).padStart(3, '0')}deg.svg`, data });
+        files.push({ name: `${a.sku}_${slug(a.model)}_${slug(a.finish)}_${String(a.frame * 10).padStart(3, '0')}deg.svg`, data });
       } catch (err) {
         if (err.name === 'AbortError') return;
         failed.push({ a, err });

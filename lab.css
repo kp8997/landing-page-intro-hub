@@ -18,6 +18,18 @@ html{scrollbar-color:var(--line) var(--bg)}
 .lab-sub{max-width:62ch;font-size:1.05rem;margin-top:-1.2rem;margin-bottom:2rem}
 
 /* ---------- 360 viewer ---------- */
+.picker{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;margin-bottom:.9rem}
+.seg{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--bg2)}
+.seg button{display:inline-flex;align-items:center;gap:.45rem;height:38px;padding:0 1rem;border:0;border-radius:99px;background:none;color:var(--mut);font-size:.88rem;
+  transition:background .3s,color .3s}
+.seg button:hover{color:var(--tx)}
+.seg button[aria-checked="true"]{background:var(--tx);color:var(--bg)}
+.swatches button{padding:0 .8rem 0 .55rem}
+.swatches button[aria-checked="true"]{background:var(--line);color:var(--tx)}
+.sw{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sw-silver{background:linear-gradient(135deg,#e4e5e2,#9c9d9a)}
+.sw-graphite{background:linear-gradient(135deg,#6a6a6f,#2e2e31)}
+.sw-sand{background:linear-gradient(135deg,#eadcc2,#b9a37f)}
 .spin-sec{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4rem;align-items:start;padding-top:3rem!important}
 .spin-stage{position:sticky;top:90px}
 .stage{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:22px;overflow:hidden;

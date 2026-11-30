@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" href="lab/frames/mug-00.svg" as="image">
+<link rel="preload" href="lab/frames/phone-silver-00.svg" as="image">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="lab.css">
 </head>
@@ -27,15 +27,19 @@
   <section class="lab-hero">
     <p class="eyebrow mono"><i class="dot"></i> Live demo · try everything on this page</p>
     <h1>Product Media <em>Lab</em>.</h1>
-    <p class="lead">Two parts of a client portal for a 3D rendering studio. The first is a 360° viewer for render sequences. The second is an asset library that stays fast with 120,000 items. Turn the mug, search the library, preview an asset, and download a few as a ZIP.</p>
-    <p class="lab-honest mono">Plain JavaScript modules, no framework, no build step · the frames are drawn by a small renderer script in the repo, standing in for real product renders · the library runs on a mock API with real latency and cancellation</p>
+    <p class="lead">Two parts of a client portal for a 3D rendering studio. The first is a 360° viewer for render sequences. The second is an asset library that stays fast with 120,000 items. Turn the phone, switch to the tablet or the laptop, search the library, preview an asset, and download a few as a ZIP.</p>
+    <p class="lab-honest mono">Plain JavaScript modules, no framework, no build step · the devices are drawn by a small renderer script in the repo, standing in for real product renders, and each screen shows System Relay Agent · the library runs on a mock API with real latency and cancellation</p>
   </section>
 
   <!-- 360 viewer -->
   <section id="spin" class="spin-sec">
     <div class="spin-stage reveal">
+      <div class="picker">
+        <div class="seg" role="radiogroup" aria-label="Device" id="pick-device"></div>
+        <div class="seg swatches" role="radiogroup" aria-label="Finish" id="pick-finish"></div>
+      </div>
       <div class="stage" id="stage">
-        <canvas id="spin-canvas" tabindex="0" aria-label="360 degree view of a ceramic mug. Drag or use the arrow keys to turn it; plus and minus to zoom." aria-describedby="spin-help"></canvas>
+        <canvas id="spin-canvas" tabindex="0" aria-label="360 degree view of a silver phone. Drag or use the arrow keys to turn it; plus and minus to zoom." aria-describedby="spin-help"></canvas>
         <div class="stage-load" id="stage-load" aria-hidden="true"><span class="mono" id="load-n">0 / 36</span><i><b id="load-bar"></b></i></div>
         <p class="stage-hint mono" id="stage-hint" aria-hidden="true">Drag to turn</p>
       </div>
@@ -63,6 +67,7 @@
         <li><b>Drag, swipe, inertia.</b><span>Pointer events cover mouse, pen and touch in one path. A quick flick keeps spinning and slows to a stop. A vertical swipe still scrolls the page on a phone.</span></li>
         <li><b>Zoom that stays under your finger.</b><span>Pinch, Ctrl/⌘ + wheel, double-click or the buttons. The point under the cursor stays put, and panning stops at the image edges.</span></li>
         <li><b>Canvas, sized for the screen.</b><span>Each frame is drawn at the device pixel ratio, and only when something changes. The plain mouse wheel is left alone so the page never traps scrolling.</span></li>
+        <li><b>Switch products without a blank screen.</b><span>Changing device or finish cancels the requests still running for the old sequence, keeps the current angle, and leaves the last frame up until the new one arrives. Decoded frames stay cached, so switching back is instant.</span></li>
         <li><b>Keyboard and screen readers.</b><span>Arrow keys turn (Shift for bigger steps), +/− zoom, 0 resets. The angle is announced when you stop, not on every frame.</span></li>
       </ul>
     </div>
@@ -80,11 +85,14 @@
       <div class="lib-bar">
         <label class="search"><span class="sr-only">Search assets</span>
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-          <input id="q" type="search" placeholder="Search SKU, product, client…" autocomplete="off">
+          <input id="q" type="search" placeholder="Search SKU, model, client…" autocomplete="off">
         </label>
-        <div class="chips" role="radiogroup" aria-label="Asset type" id="types"></div>
-        <label class="sel"><span class="sr-only">Material</span>
-          <select id="material"><option value="">All materials</option></select>
+        <div class="chips" role="radiogroup" aria-label="Device" id="types"></div>
+        <label class="sel"><span class="sr-only">Finish</span>
+          <select id="finish"><option value="">All finishes</option></select>
+        </label>
+        <label class="sel"><span class="sr-only">Asset type</span>
+          <select id="atype"><option value="">All types</option></select>
         </label>
       </div>
       <div class="lib-meta">
@@ -117,7 +125,7 @@
     <ul class="lib-notes">
       <li class="reveal"><span class="mono">Virtual grid</span>Rows are positioned with transforms and recycled as you scroll. Columns follow the container width through a ResizeObserver.</li>
       <li class="reveal"><span class="mono">Paged fetch</span>Only the pages the visible rows need are requested. Every request carries an AbortSignal, so stale results never land on top of new ones.</li>
-      <li class="reveal"><span class="mono">Images</span>Thumbnails load lazily and decode off the main thread. Materials are a CSS filter on one neutral render, so there is one download per angle.</li>
+      <li class="reveal"><span class="mono">Images</span>Thumbnails load lazily and decode off the main thread. Each one is the single angle that asset shows, and the browser cache serves repeats across the grid, the preview and the download.</li>
       <li class="reveal"><span class="mono">Long tasks</span>A ZIP is built in the browser from streamed downloads, with byte progress, cancel, automatic retry with backoff, and a list of what failed and why.</li>
     </ul>
   </section>
@@ -136,8 +144,9 @@ ok 6 - withRetry retries with backoff, then succeeds or gives up
 ok 7 - crc32 matches the standard check value
 ok 8 - createZip writes a readable archive
 ok 9 - mock API is deterministic, filters and pages consistently
-ok 10 - formatBytes
-<b># pass 10  # fail 0</b></pre>
+ok 10 - every device and finish the API can return has all 36 rendered frames
+ok 11 - formatBytes
+<b># pass 11  # fail 0</b></pre>
     <div class="cta"><a class="btn primary" href="frontend.html">How I work on frontend</a><a class="btn" href="https://github.com/kp8997/landing-page-intro-hub/tree/master/lab" target="_blank" rel="noopener">Read the source →</a></div>
   </section>
 </main>

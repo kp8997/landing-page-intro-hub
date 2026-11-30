@@ -5,6 +5,9 @@ import { wrap, preloadOrder, nearestLoaded, pxPerFrame, zoomAt, clampView, frame
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Decoded frames shared by every viewer on the page, keyed by URL. */
+const CACHE = new Map();
+
 export class Spin {
   /**
    * @param {HTMLCanvasElement} canvas
@@ -27,6 +30,9 @@ export class Spin {
     this.autoplay = !!opts.autoplay && !reduceMotion();
     this.alive = true;
     this.w = this.h = 0;
+    this.gen = 0; // bumps on every setFrames, so stale loads drop their results
+    this.inflight = new Set();
+    this.last = null; // last image drawn, shown while a new sequence starts loading
 
     this.resize = this.resize.bind(this);
     this.ro = new ResizeObserver(this.resize);
@@ -42,27 +48,51 @@ export class Spin {
   get frame() { return wrap(Math.round(this.pos), this.n); }
 
   // ---------- loading ----------
+  /**
+   * Swap to another image sequence (another product or finish) and keep the current angle.
+   * Requests still running for the old sequence are cancelled; decoded frames stay cached,
+   * so switching back is instant. The last drawn frame stays up until the new one arrives.
+   */
+  setFrames(urls) {
+    this.urls = urls;
+    this.n = urls.length;
+    this.images = new Array(this.n).fill(null);
+    this.loadedFlags = new Array(this.n).fill(false);
+    this.load();
+    this.draw();
+  }
+
   async load() {
+    const gen = ++this.gen;
+    for (const img of this.inflight) img.src = ''; // cancels the old sequence's requests
+    this.inflight.clear();
     const order = preloadOrder(this.n);
     let next = 0, done = 0, failed = 0;
+    const report = i => { done++; this.opts.onProgress?.(done, this.n, i, this.loadedFlags[i]); this.draw(); };
     const worker = async () => {
-      while (this.alive && next < order.length) {
-        const i = order[next++];
+      while (this.alive && gen === this.gen && next < order.length) {
+        const i = order[next++], url = this.urls[i];
+        const hit = CACHE.get(url);
+        if (hit) { this.images[i] = hit; this.loadedFlags[i] = true; report(i); continue; }
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+        this.inflight.add(img);
         try {
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = this.urls[i];
           await img.decode();
+          CACHE.set(url, img);
+          if (gen !== this.gen) return;
           this.images[i] = img;
           this.loadedFlags[i] = true;
-        } catch { failed++; }
-        done++;
-        this.opts.onProgress?.(done, this.n, i, this.loadedFlags[i]);
-        this.draw();
+        } catch {
+          if (gen !== this.gen) return; // cancelled, not failed
+          failed++;
+        } finally { this.inflight.delete(img); }
+        report(i);
       }
     };
     await Promise.all(Array.from({ length: this.opts.concurrency || 4 }, worker));
-    if (failed) this.opts.onError?.(failed);
+    if (gen === this.gen && failed) this.opts.onError?.(failed);
   }
 
   // ---------- drawing ----------
@@ -85,13 +115,15 @@ export class Spin {
       const { ctx, w, h, view } = this;
       ctx.clearRect(0, 0, w, h);
       const i = nearestLoaded(this.frame, this.loadedFlags);
-      if (i < 0) return;
+      const img = i < 0 ? this.last : this.images[i];
+      if (!img) return;
+      this.last = img;
       const side = Math.min(w, h);
       ctx.save();
       ctx.translate(view.x, view.y);
       ctx.scale(view.scale, view.scale);
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(this.images[i], (w - side) / 2, (h - side) / 2, side, side);
+      ctx.drawImage(img, (w - side) / 2, (h - side) / 2, side, side);
       ctx.restore();
     });
   }
@@ -233,12 +265,17 @@ export class Spin {
 
   destroy() {
     this.alive = false;
+    this.gen++;
+    for (const img of this.inflight) img.src = '';
     this.ro.disconnect(); this.io.disconnect();
     this.offs?.forEach(f => f());
     cancelAnimationFrame(this.raf);
   }
 }
 
-/** URLs for the turntable frames, relative to the page. */
-export const mugFrames = (base = 'lab/frames/') =>
-  Array.from({ length: 36 }, (_, i) => `${base}mug-${String(i).padStart(2, '0')}.svg`);
+export const DEVICES = ['phone', 'tablet', 'laptop'];
+export const FINISHES = ['silver', 'graphite', 'sand'];
+
+/** URLs for one device's 36-frame turntable, relative to the page. */
+export const deviceFrames = (device = 'phone', finish = 'silver', base = 'lab/frames/') =>
+  Array.from({ length: 36 }, (_, i) => `${base}${device}-${finish}-${String(i).padStart(2, '0')}.svg`);
