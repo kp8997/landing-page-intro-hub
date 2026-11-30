@@ -1,7 +1,7 @@
 // 360° product viewer: an image sequence drawn on a canvas.
 // Drag or swipe to turn (with inertia), pinch / Ctrl+wheel / buttons to zoom, drag to pan when zoomed,
 // double-click to zoom in or out, arrow keys and +/-/0 from the keyboard.
-import { wrap, preloadOrder, nearestLoaded, pxPerFrame, zoomAt, clampView, frameToDegrees } from './core.js';
+import { wrap, preloadOrder, nearestLoaded, pxPerFrame, zoomAt, clampView, frameToDegrees } from './core.js?v=4';
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

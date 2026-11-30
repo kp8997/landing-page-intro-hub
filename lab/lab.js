@@ -1,8 +1,8 @@
 // Product Media Lab page: wires the 360° viewer, the virtual library and the ZIP export.
-import { Spin, deviceFrames, DEVICES, FINISHES as FINISH_KEYS } from './spin.js';
-import { columnsFor, visibleRows, pagesFor, withRetry, formatBytes, abortError } from './core.js';
-import { query, CATEGORIES, FINISHES, TYPES } from './mock-api.js';
-import { createZip } from './zip.js';
+import { Spin, deviceFrames, DEVICES, FINISHES as FINISH_KEYS } from './spin.js?v=4';
+import { columnsFor, visibleRows, pagesFor, withRetry, formatBytes, abortError } from './core.js?v=4';
+import { query, CATEGORIES, FINISHES, TYPES } from './mock-api.js?v=4';
+import { createZip } from './zip.js?v=4';
 
 const $ = id => document.getElementById(id);
 const fmt = new Intl.NumberFormat('en');

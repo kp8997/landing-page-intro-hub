@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="lab/frames/tablet-graphite-00.svg" as="image">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="frontend.css">
+<link rel="stylesheet" href="frontend.css?v=4">
 </head>
 <body class="fe-page">
 <div class="glow" aria-hidden="true"></div>
@@ -143,7 +143,7 @@
 <footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
 <script src="script.js"></script>
 <script type="module">
-  import { Spin, deviceFrames } from './lab/spin.js';
+  import { Spin, deviceFrames } from './lab/spin.js?v=4';
   const canvas = document.getElementById('fe-canvas');
   const hint = document.getElementById('fe-hint');
   let shown = false;
