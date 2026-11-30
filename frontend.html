@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend — Khang Phan</title>
+<meta name="description" content="Khang Phan's frontend work: design systems, performance, media interfaces, quality, and owning the frontend alone. With a live 360° viewer and asset library demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="lab/frames/mug-00.svg" as="image">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="frontend.css">
+</head>
+<body class="fe-page">
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="index.html" class="logo">Khang Phan</a>
+  <nav>
+    <a href="index.html#skills" class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back<span class="wide"> to the homepage</span></a><a href="#proof">Proof</a><a href="#bring">What I bring</a><a href="#toolkit">Toolkit</a>
+    <a href="https://www.linkedin.com/in/khang-phan-8997kp" class="pill" target="_blank" rel="noopener">Say hi</a>
+  </nav>
+</header>
+
+<main>
+  <section class="fe-hero">
+    <div class="fe-hero-text">
+      <p class="eyebrow mono"><i class="dot"></i> Frontend · 5+ years in production</p>
+      <h1>A frontend I can <em>own alone</em>.</h1>
+      <p class="lead">I've been the only frontend developer on a product team, built a design system used across more than twenty repos, and I design, build, test and ship interfaces end to end. This page collects the frontend side of my work, with demos you can use.</p>
+      <div class="cta">
+        <a href="lab.html" class="btn primary">Open the media lab</a>
+        <a href="experience.html" class="btn">How I work in a team</a>
+      </div>
+    </div>
+    <figure class="fe-spin">
+      <div class="mini-stage">
+        <canvas id="fe-canvas" tabindex="0" aria-label="360 degree view of a ceramic mug. Drag or use the arrow keys to turn it; plus and minus to zoom."></canvas>
+        <span class="mini-hint mono" id="fe-hint" aria-hidden="true">Drag me</span>
+      </div>
+      <figcaption class="mono">The 360° viewer from the lab: Canvas, coarse-to-fine preloading, inertia, pinch zoom.</figcaption>
+    </figure>
+  </section>
+
+  <section id="proof">
+    <div class="reveal">
+      <p class="eyebrow mono">01 — Proof you can click</p>
+      <h2>Shipped, running, and open to read.</h2>
+    </div>
+    <div class="proofs">
+      <a class="proof reveal" href="lab.html">
+        <span class="mono proof-k">Demo · Canvas · virtual scrolling</span>
+        <b>Product Media Lab</b>
+        <span>A 360° viewer for render sequences, and a library of 120,000 assets with search, preview and ZIP download, including progress, cancel and retry.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="proof reveal" href="relay.html">
+        <span class="mono proof-k">Production · React 19 · Tailwind CSS v4</span>
+        <b>System Relay Agent</b>
+        <span>A PWA I designed, built and run every day. It's made for iPhone and iPad, with streaming that survives sleep and network changes, and diff and approval flows.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a class="proof reveal" href="index.html">
+        <span class="mono proof-k">Production · HTML · CSS · JS</span>
+        <b>This portfolio</b>
+        <span>I designed and built it with no framework and no build step. It respects reduced motion, works under a sub-path, and deploys from GitHub Actions after a container smoke test.</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </section>
+
+  <section id="bring">
+    <div class="reveal">
+      <p class="eyebrow mono">02 — What I bring</p>
+      <h2>Each claim, with where it happened.</h2>
+    </div>
+    <ol class="bring">
+      <li class="reveal">
+        <h3>Design systems that teams actually adopt.</h3>
+        <p>I built frontend-core at Employment Hero: 15+ component libraries with 90%+ unit test coverage, behind an HR platform used by 100,000+ people a day. To move 20+ repos onto it, I wrote AST codemods with jscodeshift and Recast that cut migration effort by about 40%.</p>
+        <ul class="where mono"><li>Employment Hero</li></ul>
+      </li>
+      <li class="reveal">
+        <h3>Performance as a habit, not a rescue.</h3>
+        <p>At OPSWAT I refactored a React and SCSS frontend and trimmed bundles by 30%, preferring native JSX and CSS to heavy libraries. I profile bundles and memoize where it measurably helps. In Relay, long lists are virtualized, and phone photos, HEIC included, are resized and converted in the browser before upload.</p>
+        <ul class="where mono"><li>OPSWAT</li><li>MWG · sub-2s CMS pages</li><li>System Relay Agent</li></ul>
+      </li>
+      <li class="reveal">
+        <h3>Interfaces for heavy media and long tasks.</h3>
+        <p>In production work I've built interactive image viewers, and upload and export flows that show progress and explain errors. The lab puts the same ideas together: a canvas viewer with preloading, a virtualized grid, and a download you can cancel and retry.</p>
+        <ul class="where mono"><li>Production work</li><li>Product Media Lab</li></ul>
+      </li>
+      <li class="reveal">
+        <h3>Quality owned before release.</h3>
+        <p>I write unit tests alongside the code (Jest, Vitest, Testing Library). I built Playwright pipelines that cut UI regressions by 25%. I review code against conventions, demo on staging, and hand builds to stakeholders to test before release day.</p>
+        <ul class="where mono"><li>Employment Hero</li><li>System Relay Agent</li></ul>
+      </li>
+      <li class="reveal">
+        <h3>UX decisions when there's no designer.</h3>
+        <p>I designed this site and Relay's interface myself. When there is a designer, I work from their Figma files, review the design with them and export the assets. I've run tests with real users and changed the interface based on what I saw.</p>
+        <ul class="where mono"><li>This portfolio</li><li>System Relay Agent</li><li>Production work</li></ul>
+      </li>
+      <li class="reveal">
+        <h3>Comfortable as the only frontend engineer.</h3>
+        <p>At OPSWAT I was the one frontend developer on a team of seven or eight. I made the frontend calls, proposed features when requirements were vague, demoed alternatives to QA and the PM, and shipped with project managers in Vietnam and the US and designers overseas.</p>
+        <ul class="where mono"><li>OPSWAT</li><li>WOSS · whole frontend</li></ul>
+      </li>
+      <li class="reveal">
+        <h3>AI as a daily tool, checked like a colleague's PR.</h3>
+        <p>I use coding agents every day, and I built a tool for reviewing their work: a plan before any edit, approval for risky actions, readable diffs, and recorded video of UI changes. Nothing they write ships until I've read it and the tests pass.</p>
+        <ul class="where mono"><li>System Relay Agent</li></ul>
+      </li>
+      <li class="reveal">
+        <h3>Web security basics, built in.</h3>
+        <p>I've worked with JWT and OAuth2 sessions and least-privilege scopes (Relay's Google Drive access can only see files it created). I treat anything rendered as HTML as untrusted: the lab escapes all of it, even its own mock data.</p>
+        <ul class="where mono"><li>BridgeTek</li><li>System Relay Agent</li><li>Product Media Lab</li></ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="toolkit">
+    <div class="reveal">
+      <p class="eyebrow mono">03 — Toolkit</p>
+      <h2>What I reach for.</h2>
+    </div>
+    <dl class="kit">
+      <div class="reveal"><dt class="mono">Core</dt><dd><span>React 18 / 19</span><span>TypeScript</span><span>HTML</span><span>CSS · SCSS</span><span>Tailwind CSS</span><span>Redux Toolkit</span><span>React Native</span></dd></div>
+      <div class="reveal"><dt class="mono">Media &amp; UI</dt><dd><span>Canvas 2D</span><span>SVG</span><span>Pointer Events</span><span>Intersection &amp; Resize Observer</span><span>Virtual lists</span><span>PWA · Service Worker</span></dd></div>
+      <div class="reveal"><dt class="mono">Quality</dt><dd><span>Jest</span><span>Vitest</span><span>Testing Library</span><span>Playwright</span><span>Code review</span></dd></div>
+      <div class="reveal"><dt class="mono">Delivery</dt><dd><span>Vite</span><span>Git &amp; pull requests</span><span>GitHub Actions</span><span>Docker</span><span>Nginx</span></dd></div>
+      <div class="reveal"><dt class="mono">Backend I pair with</dt><dd><span>Node.js</span><span>Express · Hono</span><span>Ruby on Rails</span><span>REST API design</span><span>PostgreSQL</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="contact reveal">
+    <h2>Need one person to own the frontend?</h2>
+    <a class="big" href="https://www.linkedin.com/in/khang-phan-8997kp" target="_blank" rel="noopener">Say hello on LinkedIn</a>
+    <p class="mono">Ho Chi Minh City · working in English daily since 2022</p>
+    <div class="cta"><a class="btn" href="lab.html">Try the media lab</a><a class="btn" href="https://github.com/kp8997" target="_blank" rel="noopener">GitHub</a></div>
+  </section>
+</main>
+<footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
+<script src="script.js"></script>
+<script type="module">
+  import { Spin, mugFrames } from './lab/spin.js';
+  const canvas = document.getElementById('fe-canvas');
+  new Spin(canvas, { frames: mugFrames(), autoplay: true });
+  canvas.addEventListener('pointerdown', () => document.getElementById('fe-hint').classList.add('gone'), { once: true });
+</script>
+</body>
+</html>

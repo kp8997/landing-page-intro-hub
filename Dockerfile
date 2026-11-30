@@ -7,6 +7,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Static site files
 COPY *.html *.css *.js /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
+COPY lab/ /usr/share/nginx/html/lab/
 
 EXPOSE 80
 

@@ -87,12 +87,17 @@
     </div>
     <div class="grid">
       <article class="card reveal"><h4>Backend</h4><p>Ruby on Rails, Grape, Node.js, Express, Spring Boot. REST design, JWT/OAuth2, Sidekiq, WebSocket, microservices.</p></article>
-      <article class="card reveal"><h4>Front-end</h4><p>React 18, TypeScript, Redux Toolkit, SSR/CSR, memoization and bundle profiling, design systems.</p></article>
+      <article class="card reveal"><h4>Front-end</h4><p>React 18/19, TypeScript, Tailwind CSS, Redux Toolkit, design systems, Canvas, virtual scrolling, memoization and bundle profiling. UX decisions when there's no designer.</p></article>
       <article class="card reveal"><h4>Data</h4><p>PostgreSQL transactions, indexing, partitioning, concurrency control, Liquibase migrations.</p></article>
       <article class="card reveal"><h4>System design</h4><p>Replication, sharding, caching, CDN, CAP/ACID trade-offs, observability and resilience.</p></article>
-      <article class="card reveal"><h4>Quality</h4><p>Jest, RSpec, Supertest, Playwright E2E, CI/CD on GitHub Actions. Fewer regressions, calmer releases.</p></article>
-      <article class="card reveal accent"><h4>AI engineering</h4><p>LLM APIs (Gemini), agent protocols, streaming UX, permission and sandbox design for coding agents.</p></article>
+      <article class="card reveal"><h4>Quality</h4><p>Jest, Vitest, RSpec, Supertest, Playwright E2E, CI/CD on GitHub Actions. Fewer regressions, calmer releases.</p></article>
+      <article class="card reveal accent"><h4>AI engineering</h4><p>LLM APIs (Gemini, Claude), agent protocols, streaming UX, permission and sandbox design for coding agents.</p></article>
     </div>
+    <a class="explore reveal" href="frontend.html">
+      <span class="explore-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><circle class="arc" cx="20" cy="20" r="15"/></svg></span>
+      <span class="explore-text"><span>Hiring for frontend?</span> <b>See the frontend work, with demos you can use</b></span>
+      <svg class="explore-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
   </section>
 
   <section id="work">
@@ -125,6 +130,14 @@
       <h2>Things I made because I wanted them to exist.</h2>
     </div>
     <div class="grid">
+      <article class="card reveal">
+        <h4>Product Media Lab — 360° viewer &amp; asset library</h4>
+        <p>A canvas turntable viewer with coarse-to-fine preloading, inertia and pinch zoom, plus a virtualized library of 120,000 assets with search, preview and ZIP download that shows progress, cancels and retries.</p>
+        <div class="cta" style="margin-top: 1.2rem;">
+          <a class="btn primary" href="lab.html">Try the demo</a>
+          <a class="btn" href="https://github.com/kp8997/landing-page-intro-hub/tree/master/lab" target="_blank" rel="noopener">View source →</a>
+        </div>
+      </article>
       <article class="card reveal">
         <h4>Gomoku (Caro) — Live Multiplayer</h4>
         <p>Real-time multiplayer board game with instant online matchmaking. Built with WebSockets &amp; WebRTC for near-zero-latency moves, JWT sessions, and game history stored in PostgreSQL.</p>

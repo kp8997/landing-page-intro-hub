@@ -1,0 +1,66 @@
+/* Frontend page — extends styles.css */
+::selection{background:var(--ac);color:var(--bg)}
+html{scrollbar-color:var(--line) var(--bg)}
+
+.nav .back{display:inline-flex;align-items:center;gap:.4rem;transition:color .25s}
+.nav .back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.nav .back:hover{color:var(--ac)}.nav .back:hover svg{transform:translateX(-4px)}
+
+/* Hero */
+.fe-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3.5rem;align-items:center;padding-top:9.5rem!important;min-height:92vh}
+.fe-hero h1{font-size:clamp(2.6rem,6vw,4.8rem);text-wrap:balance}
+.fe-hero .lead{max-width:54ch}
+.fe-hero-text>*{animation:rise .9s both cubic-bezier(.2,.7,.2,1)}
+.fe-hero-text>:nth-child(2){animation-delay:.12s}.fe-hero-text>:nth-child(3){animation-delay:.26s}.fe-hero-text>:nth-child(4){animation-delay:.4s}
+.fe-spin{margin:0;animation:rise 1.1s .3s both cubic-bezier(.2,.7,.2,1)}
+.fe-spin figcaption{color:var(--mut);margin-top:.9rem;text-align:center}
+.mini-stage{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#2a261f 0%,#191713 55%,#12110e 100%);
+  box-shadow:0 0 0 10px var(--bg2),0 0 0 11px var(--line),0 0 140px -40px rgba(217,255,91,.25)}
+.mini-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;outline:none}
+.mini-stage canvas.grabbing{cursor:grabbing}
+.mini-stage:has(canvas:focus-visible){outline:2px solid var(--ac);outline-offset:14px}
+.mini-hint{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);color:var(--bg);background:var(--ac);padding:.25rem .8rem;border-radius:99px;pointer-events:none;transition:opacity .4s}
+.mini-hint.gone{opacity:0}
+
+/* Proof */
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.proof{position:relative;display:flex;flex-direction:column;gap:.6rem;padding:1.8rem 1.8rem 3.4rem;border:1px solid var(--line);border-radius:18px;background:var(--bg2);
+  transition:opacity .8s,border-color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.proof:hover{border-color:var(--ac);transform:translateY(-4px)}
+.proof-k{color:var(--ac2);font-size:.66rem;text-transform:uppercase}
+.proof b{font:400 1.6rem/1.15 var(--serif)}
+.proof span:not(.proof-k){color:var(--mut);font-size:.95rem}
+.proof i{position:absolute;left:1.8rem;bottom:1.3rem;font-style:normal;color:var(--ac);font-size:1.2rem;transition:transform .3s}
+.proof:hover i{transform:translateX(6px)}
+
+/* What I bring */
+.bring{list-style:none;padding:0;counter-reset:b;border-top:1px solid var(--line)}
+.bring li{counter-increment:b;display:grid;grid-template-columns:3.2rem minmax(0,1fr) minmax(0,15rem);column-gap:1.5rem;padding:2rem 0;border-bottom:1px solid var(--line);position:relative}
+.bring li::before{content:counter(b,decimal-leading-zero);font:.8rem var(--mono);color:var(--ac2);padding-top:.55rem;grid-row:span 2}
+.bring li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.bring li:hover::after{transform:scaleX(1)}
+.bring h3{grid-column:2;font-size:clamp(1.45rem,2.6vw,1.9rem);margin:0 0 .6rem;text-wrap:balance}
+.bring p{grid-column:2;max-width:62ch}
+.where{grid-column:3;grid-row:1/span 2;list-style:none;padding:.5rem 0 0;display:flex;flex-direction:column;gap:.4rem;align-items:flex-start}
+.where li{border:1px solid var(--line);border-radius:99px;padding:.15rem .7rem;color:var(--mut)}
+
+/* Toolkit */
+.kit{border-top:1px solid var(--line)}
+.kit>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.kit dt{color:var(--ac);text-transform:uppercase;padding-top:.45rem}
+.kit dd{margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.kit dd span{border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem;font-size:.9rem;color:var(--tx);background:var(--bg2)}
+
+@media(max-width:900px){
+  .fe-hero{grid-template-columns:1fr;min-height:0}
+  .fe-spin{max-width:380px;width:100%;justify-self:center}
+  .proofs{grid-template-columns:1fr}
+  .bring li{grid-template-columns:2.4rem minmax(0,1fr)}
+  .where{grid-column:2;grid-row:auto;flex-direction:row;flex-wrap:wrap;padding-top:1rem}
+}
+@media(max-width:800px){
+  .nav nav a.back{display:inline-flex}.nav .wide{display:none}
+  .fe-hero{padding-top:7.5rem!important}
+  .kit>div{grid-template-columns:1fr;gap:.6rem}
+}
