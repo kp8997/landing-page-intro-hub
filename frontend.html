@@ -37,7 +37,7 @@
     <figure class="fe-spin">
       <div class="mini-stage">
         <canvas id="fe-canvas" tabindex="0" aria-label="360 degree view of a graphite tablet showing System Relay Agent. Drag or use the arrow keys to turn it; plus and minus to zoom."></canvas>
-        <span class="mini-hint mono" id="fe-hint" aria-hidden="true">Drag me</span>
+        <span class="mini-hint mono loading" id="fe-hint" aria-hidden="true">Loading…</span>
       </div>
       <figcaption class="mono">The 360° viewer from the lab: Canvas, coarse-to-fine preloading, inertia, pinch zoom.</figcaption>
     </figure>
@@ -145,8 +145,15 @@
 <script type="module">
   import { Spin, deviceFrames } from './lab/spin.js';
   const canvas = document.getElementById('fe-canvas');
-  new Spin(canvas, { frames: deviceFrames('tablet', 'graphite'), autoplay: true });
-  canvas.addEventListener('pointerdown', () => document.getElementById('fe-hint').classList.add('gone'), { once: true });
+  const hint = document.getElementById('fe-hint');
+  let shown = false;
+  new Spin(canvas, {
+    frames: deviceFrames('tablet', 'graphite'), autoplay: true,
+    // the hint says "Loading…" until a frame is on screen, so a failed load never looks like an empty demo
+    onProgress(done, total, i, ok) { if (ok && !shown) { shown = true; hint.textContent = 'Drag me'; hint.classList.remove('loading'); } },
+    onError(failed) { if (!shown) hint.textContent = "Couldn't load the 3D view. Try refreshing."; },
+  });
+  canvas.addEventListener('pointerdown', () => { if (shown) hint.classList.add('gone'); }, { once: true });
 </script>
 </body>
 </html>

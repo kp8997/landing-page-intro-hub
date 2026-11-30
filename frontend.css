@@ -22,6 +22,7 @@ html{scrollbar-color:var(--line) var(--bg)}
 .mini-stage:has(canvas:focus-visible){outline:2px solid var(--ac);outline-offset:14px}
 .mini-hint{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);color:var(--bg);background:var(--ac);padding:.25rem .8rem;border-radius:99px;pointer-events:none;transition:opacity .4s}
 .mini-hint.gone{opacity:0}
+.mini-hint.loading{background:var(--bg2);color:var(--mut);border:1px solid var(--line)}
 
 /* Proof */
 .proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
