@@ -63,9 +63,9 @@
       <div class="relay-text">
         <p class="eyebrow mono">Flagship · AI application</p>
         <h3>System Relay Agent</h3>
-        <p>Mobile-first remote control surface for a server-side Gemini agent. Private by design over Tailscale, resilient streaming that survives network switches, workspace confined at the OS level.</p>
-        <p class="relay-proof">Agents check their own work: when a task finishes, headless Playwright records screenshots and video of the change, and the relay files them in my Google Drive with a least-privilege <code>drive.file</code> scope, so every change comes with visual proof I can review from my phone.</p>
-        <ul class="tags"><li>Hono</li><li>React</li><li>SQLite</li><li>Gemini ACP</li><li>Playwright</li><li>Google Drive API</li><li>Tailscale</li><li>Docker</li></ul>
+        <p>A coding agent I can trust from my phone. Gemini and Claude agents work in locked-down containers on my own server, and I plan, approve, review diffs and ship from an iPhone or iPad. It is reachable only over my private Tailscale network, and a run survives iOS sleeping the tab or the network switching.</p>
+        <p class="relay-proof">The agents check their own work. A headless browser records screenshots and video of each UI change and files them in my Google Drive with a <code>drive.file</code> scope, so every change arrives with proof I can watch.</p>
+        <ul class="tags"><li>Hono</li><li>React 19</li><li>SQLite</li><li>Agent Client Protocol</li><li>Gemini · Claude</li><li>Docker sandboxes</li><li>Tailscale</li><li>Playwright</li></ul>
         <a class="link" href="https://github.com/kp8997/system-relay-agent" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="term mono" aria-hidden="true">
@@ -73,6 +73,11 @@
         <pre id="term"></pre>
       </div>
     </div>
+    <a class="explore relay-explore" href="relay.html">
+      <span class="explore-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><circle class="arc" cx="20" cy="20" r="15"/></svg></span>
+      <span class="explore-text"><span>Four containers, zero public ports.</span> <b>Follow one prompt through the architecture</b></span>
+      <svg class="explore-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
   </section>
 
   <section id="skills">

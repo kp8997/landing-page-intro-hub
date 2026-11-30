@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Relay Agent — Khang Phan</title>
+<meta name="description" content="System Relay Agent: a mobile control surface for coding agents running in hardened sandboxes on my own server. What it does, how it is built, and why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="relay.css">
+</head>
+<body class="rl-page">
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="index.html" class="logo">Khang Phan</a>
+  <nav>
+    <a href="index.html#system-relay-agent" class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back<span class="wide"> to the homepage</span></a><a href="#route">Architecture</a><a href="#stack">Stack</a>
+    <a href="https://github.com/kp8997/system-relay-agent" class="pill" target="_blank" rel="noopener">Source</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="rl-hero">
+    <div class="rl-hero-text">
+      <p class="eyebrow mono"><i class="dot"></i> Flagship · built and run by me</p>
+      <h1>A coding agent I can <em>trust from my phone</em>.</h1>
+      <p class="lead">System Relay Agent runs coding agents in locked-down containers on my own server and puts the controls in my pocket. I plan, approve, review diffs and ship from an iPhone or iPad. Nothing sits on the public internet, and the agent never touches anything I didn't hand it.</p>
+      <div class="cta">
+        <a href="#route" class="btn primary">Follow one prompt</a>
+        <a href="https://github.com/kp8997/system-relay-agent" class="btn" target="_blank" rel="noopener">Read the code →</a>
+      </div>
+    </div>
+
+    <figure class="phone-wrap" aria-label="Animated example of a Relay session on a phone">
+      <div class="phone" aria-hidden="true">
+        <div class="ph-top">
+          <span class="ph-repo mono">gomoku</span>
+          <span class="ph-mode mono" id="ph-mode">Plan</span>
+          <span class="ph-net mono" id="ph-net"><i></i>Wi-Fi</span>
+        </div>
+        <div class="ph-feed" id="ph-feed"></div>
+        <div class="ph-compose"><span>Message the agent…</span><i></i></div>
+      </div>
+      <figcaption class="mono">A session, compressed: plan, approve, switch networks, verify, ship.</figcaption>
+    </figure>
+
+    <ul class="rl-facts">
+      <li><b>0</b><span>public ports on the server</span></li>
+      <li><b>3</b><span>locks between the agent and the host</span></li>
+      <li><b>2</b><span>agent CLIs behind one adapter</span></li>
+      <li><b>24</b><span>written specs before the code</span></li>
+    </ul>
+  </section>
+
+  <!-- Difference -->
+  <section id="different" class="rl-diff">
+    <div class="reveal">
+      <p class="eyebrow mono">01 — Why it exists</p>
+      <h2>Not a chat wrapper.<br>Not SSH on a small screen.</h2>
+      <p class="rl-sub">Most agent tools assume you're at a desk, watching, with the agent running as you. I wanted the opposite: the agent works where it's safe, and I stay in charge from wherever I am.</p>
+    </div>
+    <ol class="ledger">
+      <li class="reveal"><s>Sit at a desk to watch the agent work.</s><span>Review plans, diffs and tests from an iPhone in portrait or an iPad in landscape.</span></li>
+      <li class="reveal"><s>Trust a system prompt to keep it in the folder.</s><span>The container only mounts the folder. Everything else on the host doesn't exist for it.</span></li>
+      <li class="reveal"><s>Lose the run when Safari puts the tab to sleep.</s><span>Every event is logged first and replayed from my last cursor. No gaps, no duplicates.</span></li>
+      <li class="reveal"><s>Paste your tokens where the agent can read them.</s><span>The GitHub token stays with the relay. The agent asks, I tap, the relay pushes.</span></li>
+      <li class="reveal"><s>"It should work now."</s><span>The agent records screenshots and video of the change in a real browser, and I watch them.</span></li>
+      <li class="reveal"><s>Bet everything on one AI vendor.</s><span>Gemini and Claude run behind the same adapter. The next CLI is a new file, not a rewrite.</span></li>
+    </ol>
+  </section>
+
+  <!-- Benefits -->
+  <section id="benefits">
+    <div class="reveal">
+      <p class="eyebrow mono">02 — What it gives me</p>
+      <h2>Features, judged by what they <em>give back</em>.</h2>
+    </div>
+    <div class="gains">
+      <article class="gain reveal">
+        <p class="mono gain-k">Plan mode · permission cards · question cards · lock-screen push</p>
+        <h3>Leave the desk, keep the agent.</h3>
+        <p>The agent explores in read-only Plan mode first. I approve the plan with one tap, then answer its questions and permission requests as cards sized for a thumb. When it needs me, a push notification reaches the lock screen.</p>
+      </article>
+      <article class="gain reveal">
+        <p class="mono gain-k">Append-only event log · SSE replay · IndexedDB cursor</p>
+        <h3>Close the app mid-run. Lose nothing.</h3>
+        <p>iOS suspends background tabs and phones jump between Wi-Fi and 5G. The relay writes every token, tool call and approval to SQLite before sending it, so the app picks up from the exact event it last saw. Even a turn cut off halfway keeps what it wrote.</p>
+      </article>
+      <article class="gain reveal">
+        <p class="mono gain-k">PRD tasks · background task runner · autonomy levels</p>
+        <h3>Hand it a spec, come back to commits.</h3>
+        <p>I write tasks into the Document Library and tick “auto-run”. A queue on the server starts the turns itself, with no browser open and a limit on how many run at once, at the autonomy level I chose for that task.</p>
+      </article>
+      <article class="gain reveal">
+        <p class="mono gain-k">Playwright · Chromium in the sandbox · Google Drive <code>drive.file</code></p>
+        <h3>Proof, not promises.</h3>
+        <p>When a change touches the UI, a headless browser checks it and records screenshots and video. The relay files them in my Drive with a scope that can only see files the app created, linked back to the task they prove.</p>
+      </article>
+      <article class="gain reveal">
+        <p class="mono gain-k">Git Inspector · diff viewer · CodeMirror · terminal · GitHub broker</p>
+        <h3>Review like a pull request, from the sofa.</h3>
+        <p>Status, branches and diffs for every repo in the workspace. I revert a single file, open it in the editor or a terminal, then commit, push or open a PR. Each of those steps waits for my explicit tap.</p>
+      </article>
+      <article class="gain reveal">
+        <p class="mono gain-k">Provider adapters · model &amp; effort pickers · context meter · usage limits</p>
+        <h3>Any agent, one cockpit.</h3>
+        <p>Antigravity (Gemini) and Claude Code plug in through the same Agent Client Protocol adapter. Models, reasoning effort, slash commands, context window and usage limits come from the provider itself, not from a list hardcoded in the UI.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Architecture: follow one prompt -->
+  <section id="route" class="rl-route-head">
+    <div class="reveal">
+      <p class="eyebrow mono">03 — Architecture</p>
+      <h2>Follow one prompt from my phone <em>and back</em>.</h2>
+      <p class="rl-sub">Four containers on one Oracle Cloud VM, with nothing exposed to the internet. Scroll through the six stops a message makes. The diagram follows along.</p>
+    </div>
+  </section>
+
+  <div class="route">
+    <aside class="map-wrap" aria-label="System diagram, highlighting the current stop">
+      <svg class="map" id="map" viewBox="0 0 420 600" role="img" aria-labelledby="map-t">
+        <title id="map-t">Phone, Tailscale sidecar, relay, sandbox, proxy and model APIs, with SQLite, GitHub and storage beside the relay</title>
+        <rect class="zone" x="112" y="296" width="196" height="186" rx="14"/>
+        <text class="zone-l mono" x="124" y="474">internal network · no direct egress</text>
+        <g id="edges">
+          <path id="e-pt" d="M210 66V110"/>
+          <path id="e-tr" d="M210 154V206"/>
+          <path id="e-rs" d="M130 230H104"/>
+          <path id="e-rg" d="M290 218C302 218 302 186 318 186"/>
+          <path id="e-rd" d="M290 242C302 242 302 274 318 274"/>
+          <path id="e-rx" d="M210 254V320"/>
+          <path id="e-xp" d="M210 372V414"/>
+          <path id="e-pm" d="M210 458V524"/>
+        </g>
+        <g id="nodes">
+          <g data-n="phone"><rect x="140" y="22" width="140" height="44" rx="12"/><text x="210" y="49">iPhone · iPad PWA</text></g>
+          <g data-n="ts"><rect x="140" y="110" width="140" height="44" rx="12"/><text x="210" y="137">Tailscale sidecar</text></g>
+          <g data-n="relay"><rect x="130" y="206" width="160" height="48" rx="12"/><text x="210" y="228">Relay</text><text class="sub" x="210" y="244">Hono · Node 22</text></g>
+          <g data-n="sqlite"><rect x="8" y="208" width="96" height="44" rx="12"/><text x="56" y="235">SQLite log</text></g>
+          <g data-n="github"><rect x="318" y="166" width="96" height="40" rx="12"/><text x="366" y="191">GitHub</text></g>
+          <g data-n="drive"><rect x="318" y="254" width="96" height="40" rx="12"/><text x="366" y="279">Drive · OCI</text></g>
+          <g data-n="sandbox"><rect x="130" y="320" width="160" height="52" rx="12"/><text x="210" y="343">Sandbox</text><text class="sub" x="210" y="360">agy · claude over ACP</text></g>
+          <g data-n="proxy"><rect x="140" y="414" width="140" height="44" rx="12"/><text x="210" y="441">relay-proxy</text></g>
+          <g data-n="models"><rect x="130" y="524" width="160" height="44" rx="12"/><text x="210" y="551">Gemini · Claude APIs</text></g>
+        </g>
+        <circle id="packet" r="6" cx="210" cy="66"/>
+      </svg>
+      <p class="map-cap mono" aria-live="polite"><span id="map-n">01</span> / 06 · <span id="map-l">Tailnet only</span></p>
+    </aside>
+
+    <ol class="stops">
+      <li class="stop" data-nodes="phone,ts" data-route="e-pt" data-label="Tailnet only">
+        <p class="mono stop-hop">phone → tailscale</p>
+        <h3>It only exists on my private network.</h3>
+        <p>The app is served through a Tailscale sidecar over HTTPS on my tailnet. The host publishes no ports, so the Nginx sites already on that VM stay untouched. There is no password either: the sidecar adds my Tailscale identity to each request and the relay accepts exactly one allowed user.</p>
+        <ul class="tags"><li>Tailscale serve</li><li>Identity header</li><li>Zero host ports</li></ul>
+      </li>
+      <li class="stop" data-nodes="ts,relay,sqlite" data-route="e-pt,e-tr,e-rs" data-label="Written down first">
+        <p class="mono stop-hop">tailscale → relay → sqlite</p>
+        <h3>The relay writes it down before anything else.</h3>
+        <p>A small Hono server on Node 22 shares the sidecar's loopback. Sessions, approvals, questions, usage and every streamed event go into SQLite with monotonic ids. That log is the source of truth, and it's what makes replay, notifications and backups possible.</p>
+        <ul class="tags"><li>Hono</li><li>better-sqlite3</li><li>FTS5 search</li></ul>
+      </li>
+      <li class="stop" data-nodes="relay,sandbox" data-route="e-tr,e-rx" data-label="A fresh sandbox">
+        <p class="mono stop-hop">relay → sandbox</p>
+        <h3>Each turn runs in its own sandbox.</h3>
+        <p>The relay starts the agent CLI in a throwaway container and talks to it with JSON-RPC over stdin and stdout, using the Agent Client Protocol. The container runs as a non-root user on a read-only root filesystem, with every capability dropped, hard CPU, memory and process limits, and no Docker socket. A warm pool keeps slots ready, so a reply doesn't wait for a cold start.</p>
+        <ul class="tags"><li>docker run --rm -i</li><li>ACP · JSON-RPC</li><li>Warm pool</li></ul>
+      </li>
+      <li class="stop" data-nodes="sandbox,proxy,models" data-route="e-rx,e-xp,e-pm" data-label="Allowed hosts only">
+        <p class="mono stop-hop">sandbox → proxy → model</p>
+        <h3>It can only call the hosts it needs.</h3>
+        <p>The sandbox sits on an internal network that can't reach the internet directly. Its one way out is <code>relay-proxy</code>, which allows just the hosts the enabled providers declare, plus the developer registries I opt into. It blocks loopback, private ranges and the other apps on the VM.</p>
+        <ul class="tags"><li>Egress allowlist</li><li>Per-provider hosts</li><li>No lateral movement</li></ul>
+      </li>
+      <li class="stop" data-nodes="phone,ts,relay,sandbox,proxy,models" data-route="-e-pm,-e-xp,-e-rx,-e-tr,-e-pt" data-label="Back, in order">
+        <p class="mono stop-hop">model → … → phone</p>
+        <h3>The answer comes back in order, even after a drop.</h3>
+        <p>Tokens, thoughts, tool calls and diffs stream to the app over Server-Sent Events. The app saves the last event id it saw in IndexedDB. If iOS freezes the tab or the network changes, it reconnects and the relay replays everything after that id. If the app is closed, a Web Push notification tells me the agent is waiting.</p>
+        <ul class="tags"><li>SSE · Last-Event-ID</li><li>IndexedDB</li><li>Service Worker</li><li>Web Push</li></ul>
+      </li>
+      <li class="stop" data-nodes="relay,github,drive,sqlite" data-route="e-rg,e-rd,e-rs" data-label="Secrets stay outside">
+        <p class="mono stop-hop">relay → github · drive · object storage</p>
+        <h3>Anything that leaves the box goes through the relay.</h3>
+        <p>Commits, pushes and PRs run through a GitHub broker that holds a fine-grained token the sandbox never sees. Verification media goes to Google Drive. Daily backups and 30-day session archives go to Oracle Object Storage in the background, and the app keeps working while storage is unreachable.</p>
+        <ul class="tags"><li>GitHub broker</li><li>Drive API</li><li>OCI Object Storage</li></ul>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Safety -->
+  <section id="locks" class="rl-locks">
+    <div class="reveal">
+      <p class="eyebrow mono">04 — Safety</p>
+      <h2>Three locks on one folder. <em>I choose</em> how many doors open.</h2>
+    </div>
+    <div class="locks-grid">
+      <div class="nest reveal" aria-label="Three layers of confinement">
+        <div class="ring1"><span class="mono">Lock 1 · container mounts</span><p>Only <code>/workspace</code> exists. Repos are writable, context is read-only, and uploaded originals can't be changed.</p>
+          <div class="ring2"><span class="mono">Lock 2 · path guard</span><p>Every path is resolved with <code>realpath</code> first. <code>../</code> and symlink escapes out of the session's repo are rejected.</p>
+            <div class="ring3"><span class="mono">Lock 3 · me</span><p>Tiered approvals and an autonomy level per chat or task.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auto reveal">
+        <div class="auto-switch" role="radiogroup" aria-label="Autonomy level">
+          <button role="radio" aria-checked="true" data-lv="0">Ask first</button>
+          <button role="radio" aria-checked="false" data-lv="1">Auto</button>
+          <button role="radio" aria-checked="false" data-lv="2">Full auto</button>
+          <i class="auto-thumb" aria-hidden="true"></i>
+        </div>
+        <p class="auto-note" id="auto-note" aria-live="polite">The default. Reading is free, and everything else waits for a tap.</p>
+        <ul class="acts-list" id="acts">
+          <li data-run="111"><span>Read, search, <code>git diff</code></span></li>
+          <li data-run="011"><span>Edit files in the active repo</span></li>
+          <li data-run="011"><span>Run build, lint and tests</span></li>
+          <li data-run="011"><span>Install the repo's own dependencies</span></li>
+          <li data-run="011"><span><code>git commit</code> when the change is safe</span></li>
+          <li data-run="001"><span>Add a dependency the repo doesn't declare</span></li>
+          <li data-run="001"><span>Delete files, rewrite history</span></li>
+          <li data-run="001"><span><code>git push</code>, open a PR</span></li>
+        </ul>
+        <p class="auto-foot mono">Full auto still runs inside the same sandbox, mounts and proxy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack">
+    <div class="reveal">
+      <p class="eyebrow mono">05 — Stack</p>
+      <h2>Every piece is there for a reason.</h2>
+    </div>
+    <dl class="stack">
+      <div class="reveal"><dt class="mono">Interface</dt><dd><b>React 19 · Vite · Tailwind CSS v4 · installable PWA</b><span>Thumb-sized controls for iPhone portrait and split panes for iPad. The main bundle stays small because a phone on 5G is the main client.</span></dd></div>
+      <div class="reveal"><dt class="mono">Review tools</dt><dd><b>CodeMirror 6 · xterm.js + node-pty · Mermaid · KaTeX</b><span>A real editor, a real terminal, and diagrams and math rendered inline, so a review never needs a laptop.</span></dd></div>
+      <div class="reveal"><dt class="mono">Server</dt><dd><b>Node 22 · TypeScript · Hono · Server-Sent Events · WebSocket</b><span>A small, typed HTTP layer. SSE for the one-way stream that has to survive reconnects, and WebSocket only for the terminal.</span></dd></div>
+      <div class="reveal"><dt class="mono">Data</dt><dd><b>SQLite · better-sqlite3 · FTS5 · IndexedDB</b><span>One file on the server as the source of truth, full-text search over my documents, and a cursor on the device.</span></dd></div>
+      <div class="reveal"><dt class="mono">Agents</dt><dd><b>Agent Client Protocol · Antigravity CLI · Claude Code</b><span>An open protocol instead of scraping a terminal. Each provider is an adapter that reports its own models, limits and allowed hosts.</span></dd></div>
+      <div class="reveal"><dt class="mono">Isolation</dt><dd><b>Docker · hardened sandbox image · allowlist proxy · Tailscale</b><span>Security comes from the OS and the network. A prompt can't talk its way past a mount that doesn't exist.</span></dd></div>
+      <div class="reveal"><dt class="mono">Proof &amp; storage</dt><dd><b>Playwright · Google Drive API · Oracle Object Storage · web-push · sharp</b><span>Visual evidence for changes, off-box backups, lock-screen alerts, and phone screenshots normalised before the model sees them.</span></dd></div>
+      <div class="reveal"><dt class="mono">Delivery</dt><dd><b>GitHub Actions · Docker Compose · Vitest · Testing Library</b><span>Tests on every PR, images built on the server, and an automatic rollback if the new release fails its health check.</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- Character -->
+  <section id="me" class="rl-me">
+    <div class="reveal">
+      <p class="eyebrow mono">06 — What it says about me</p>
+      <h2>Building it showed how I work.</h2>
+    </div>
+    <ol class="traits">
+      <li class="reveal"><b>I write the plan before the code.</b><span>The repo has 24 numbered specs in <code>ai_plan/</code>. Each one records the problem, the decisions with their dates, and what was deliberately left out.</span></li>
+      <li class="reveal"><b>I don't leave security to a prompt.</b><span>Instructions can be ignored or injected. Mounts, network rules and a tap from me can't, so the safety lives there.</span></li>
+      <li class="reveal"><b>I build for the device people actually use.</b><span>A demo on a desktop is easy. iOS freezing tabs and a train going through a tunnel is the real test, so the design starts there.</span></li>
+      <li class="reveal"><b>I don't marry a vendor.</b><span>Gemini came first and Claude came second without a rewrite. The UI renders whatever the provider reports.</span></li>
+      <li class="reveal"><b>I want proof, not promises.</b><span>From agents, and from myself: tests on every PR, health-checked deploys, and recorded video of each UI change.</span></li>
+    </ol>
+  </section>
+
+  <section id="watch" class="reveal">
+    <p class="eyebrow mono">Watch</p>
+    <h2>See it run.</h2>
+    <div class="video">
+      <video controls playsinline preload="none">
+        <source src="assets/system-agent-relay.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <section class="contact reveal">
+    <h2>Building something with agents?</h2>
+    <a class="big" href="https://www.linkedin.com/in/khang-phan-8997kp" target="_blank" rel="noopener">Let's compare notes on LinkedIn</a>
+    <p class="mono">Private tool, public code.</p>
+    <div class="cta"><a class="btn" href="https://github.com/kp8997/system-relay-agent" target="_blank" rel="noopener">System Relay Agent on GitHub</a><a class="btn" href="index.html#projects">More projects</a></div>
+  </section>
+</main>
+<footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
+<script src="script.js"></script>
+<script src="relay.js"></script>
+</body>
+</html>
