@@ -165,6 +165,9 @@ html{scrollbar-color:var(--line) var(--bg)}
 .traits span{color:var(--mut);max-width:62ch}
 
 #watch{padding-top:3rem}
+/* Match the recording (1920×1396) so nothing is cropped, and keep the whole player within the screen height */
+#watch .video{aspect-ratio:1920/1396;width:min(100%,calc((100vh - 8rem) * 1920 / 1396));margin-inline:auto}
+#watch video{display:block;object-fit:contain}
 
 /* ---------- Responsive ---------- */
 @media(max-width:960px){
