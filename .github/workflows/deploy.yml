@@ -40,6 +40,9 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    # The server's SSH key lives in the `production` environment, which only `master` may use:
+    # a workflow pushed on any other branch can't read it.
+    environment: production
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
