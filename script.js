@@ -26,14 +26,14 @@ addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.
 const lines = [
   ['m', '$ relay connect --tailnet'],
   ['a', '✓ connected over Tailscale'],
-  ['m', '> add dark mode to settings page'],
+  ['m', '⇄ MCP · Claude Duet attached 1 screenshot'],
   ['a', '… sandbox up · plan mode (read-only)'],
   ['m', '> plan approved from iPhone'],
-  ['a', '… 3 files changed (+42 −7)'],
+  ['m', '! agy out_of_tokens → Keep going'],
+  ['a', '↻ handed uncommitted diff to Claude Code'],
   ['m', '? permission: run pnpm test'],
   ['m', '> approved from iPad'],
-  ['a', '✓ tests passed · committed'],
-  ['a', '✓ screenshots + video → Google Drive'],
+  ['a', '✓ tests passed · video → Drive & Duet'],
 ];
 const term = document.getElementById('term');
 if (term) {
