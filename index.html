@@ -53,7 +53,7 @@
     </div>
     <div class="reveal prose">
       <p>I've spent years on the hard, unglamorous parts of software: query plans, background jobs, design systems, flaky tests. AI is the first technology that changes <em>how</em> all of that gets done, not just what we build.</p>
-      <p>That's why I built <b>System Relay Agent</b>: a mobile cockpit for Antigravity and Claude Code running in hardened sandboxes on my own server. Plan, speak prompts by voice, review diffs, connect Claude Duet over isolated OAuth 2.1 MCP, and ship from an iPhone or iPad with no fragile SSH session.</p>
+      <p>That's why I built <b>System Relay Agent</b>: a mobile coding cockpit running Antigravity and Claude Code inside hardened sandboxes on my own server. It teams up with Claude Duet to take a Jira task from clarification through verified production deploy automatically, while keeping secrets permanently sealed.</p>
       <p>I'm convinced the next decade belongs to engineers who treat agents as teammates: scoped, observable, and always reviewable.</p>
     </div>
   </section>
@@ -63,9 +63,9 @@
       <div class="relay-text">
         <p class="eyebrow mono">Flagship · AI application</p>
         <h3>System Relay Agent</h3>
-        <p>A coding agent I can trust from my phone. Antigravity and Claude Code run in locked-down containers with automatic mid-session handoff (<em>Keep going</em>), local <code>whisper.cpp</code> voice, a Dual personal workspace backed by Oracle 26ai Second Brain, and seamless <b>Claude Duet</b> orchestration over an isolated OAuth 2.1 Me-MCP bridge — while every real approval stays on my iPhone or iPad.</p>
-        <p class="relay-proof">The agents check their own work. A headless browser records screenshots and video of each UI change, streams them inline, and files them in my Google Drive with a <code>drive.file</code> scope, so every change arrives with proof I can watch.</p>
-        <ul class="tags"><li>Hono</li><li>React 19</li><li>SQLite · Oracle 26ai</li><li>ACP · Gemini · Claude</li><li>Claude Duet · Me-MCP</li><li>whisper.cpp</li><li>Docker sandboxes</li><li>Playwright</li></ul>
+        <p>A coding cockpit that ships end to end. Signature engines — <b>Continuity Engine</b>, <b>Air-Gapped Voice</b>, <b>Proof Reel</b>, <b>Living Memory</b> and <b>Zero-Secret Vault</b> — pair with <b>Claude Duet</b> for a 100% automated loop: receive a Jira task, clarify requirements and sync Jira via MCP, launch a Relay session, verify visually, merge, and deploy live.</p>
+        <p class="relay-proof">Every UI change ships with evidence. <b>Proof Reel</b> boots headless Chromium in the sandbox, records desktop and mobile proof, streams it inline, and archives it to private Google Drive before production deploy.</p>
+        <ul class="tags"><li>Continuity Engine</li><li>Air-Gapped Voice</li><li>Proof Reel</li><li>Living Memory</li><li>Zero-Secret Vault</li><li>Claude Duet · Jira MCP</li><li>Docker sandboxes</li><li>Playwright</li></ul>
         <a class="link" href="https://github.com/kp8997/system-relay-agent" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="term mono" aria-hidden="true">
@@ -75,7 +75,7 @@
     </div>
     <a class="explore relay-explore" href="relay.html">
       <span class="explore-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><circle class="arc" cx="20" cy="20" r="15"/></svg></span>
-      <span class="explore-text"><span>87 specs, 24 Me-MCP tools, zero public app ports.</span> <b>Explore standout features, Claude Duet &amp; architecture</b></span>
+      <span class="explore-text"><span>From Jira ticket to verified deploy — 100% automated.</span> <b>Explore standout features, Claude Duet autopilot &amp; system flow</b></span>
       <svg class="explore-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </a>
   </section>
@@ -214,7 +214,7 @@
     </div>
     <ul class="roadmap reveal">
       <li><b>Autonomous multi-repo triage</b><span>Route issues into scoped sandboxes, open reviewable PRs, and escalate only real trade-offs to my phone.</span></li>
-      <li><b>Duet visual feedback loops</b><span>Return stored session images and Playwright screenshots straight to Claude Duet over Me-MCP (images out).</span></li>
+      <li><b>Duet visual feedback loops</b><span>Return stored session images and Proof Reel captures directly to Claude Duet over the isolated bridge.</span></li>
       <li><b>Skills marketplace</b><span>One-tap install of reviewed skills and configuration across different agent CLIs.</span></li>
       <li><b>Offline-first diff review</b><span>Queue comments and review diffs with no signal, then sync when the tailnet returns.</span></li>
       <li><b>Interactive Intelligent Experiences</b><span>Bring LLM-driven personalization and real-time intelligence into full-stack web applications.</span></li>
@@ -229,6 +229,6 @@
   </section>
 </main>
 <footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
