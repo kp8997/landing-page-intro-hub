@@ -24,16 +24,14 @@ addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.
 
 // Fake agent session typing
 const lines = [
-  ['m', '$ relay connect --tailnet'],
-  ['a', '✓ connected over Tailscale'],
-  ['m', '⇄ MCP · Claude Duet attached 1 screenshot'],
-  ['a', '… sandbox up · plan mode (read-only)'],
-  ['m', '> plan approved from iPhone'],
-  ['m', '! agy out_of_tokens → Keep going'],
-  ['a', '↻ handed uncommitted diff to Claude Code'],
-  ['m', '? permission: run pnpm test'],
-  ['m', '> approved from iPad'],
-  ['a', '✓ tests passed · video → Drive & Duet'],
+  ['m', '⇄ Jira MCP · PAY-418 picked up by Claude Duet'],
+  ['a', '? Duet clarified edge case → synced Jira'],
+  ['m', '→ task clear · Relay session initialized'],
+  ['a', '↻ Continuity Engine armed · sandbox running'],
+  ['m', '✓ Proof Reel captured desktop + mobile'],
+  ['a', '✓ PR opened & CI green · squash-merged'],
+  ['a', '✓ deployed live to production · 100% auto'],
+  ['m', '← status & proof synced to Duet & Jira'],
 ];
 const term = document.getElementById('term');
 if (term) {

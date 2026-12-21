@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>System Relay Agent — Khang Phan</title>
-<meta name="description" content="System Relay Agent: a mobile cockpit for coding agents in hardened sandboxes, Dual personal workspace, local whisper.cpp voice, and Claude Duet orchestration over isolated OAuth 2.1 Me-MCP.">
+<meta name="description" content="System Relay Agent: a mobile coding cockpit featuring Continuity Engine, Air-Gapped Voice, Proof Reel, Living Memory, Zero-Secret Vault, and a 100% automated Jira to Claude Duet to live deploy workflow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="relay.css?v=2">
+<link rel="stylesheet" href="relay.css?v=3">
 </head>
 <body class="rl-page">
 <div class="glow" aria-hidden="true"></div>
@@ -18,10 +18,10 @@
   <a href="index.html" class="logo">Khang Phan</a>
   <nav>
     <a href="index.html#system-relay-agent" class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back<span class="wide"> to the homepage</span></a>
-    <a href="#capabilities">Major</a>
+    <a href="#duet">Autopilot</a>
     <a href="#standout">Standout</a>
-    <a href="#duet">Claude Duet</a>
-    <a href="#route">Architecture</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#route">Flow</a>
     <a href="#locks">Safety</a>
     <a href="https://github.com/kp8997/system-relay-agent" class="pill" target="_blank" rel="noopener">Source</a>
   </nav>
@@ -32,39 +32,39 @@
   <section class="rl-hero">
     <div class="rl-hero-text">
       <p class="eyebrow mono"><i class="dot"></i> Flagship · built and run daily on my own VM</p>
-      <h1>A coding agent I can <em>trust from my phone</em>.</h1>
-      <p class="lead">System Relay Agent runs Antigravity and Claude Code inside hardened containers on my own server, pairs them with a Dual workspace, Second Brain and local <code>whisper.cpp</code> voice, and connects seamlessly to <b>Claude Duet</b> over an isolated OAuth 2.1 Me-MCP bridge. The main app publishes zero public ports, and every real approval stays on my iPhone or iPad.</p>
+      <h1>A coding cockpit that <em>ships end to end</em>.</h1>
+      <p class="lead">System Relay Agent runs multi-engine coding agents inside isolated sandboxes on my own server, pairs them with a Dual personal workspace and private on-server voice, and teams up with <b>Claude Duet</b> for a <b>100% automated loop</b> — reading a Jira task, clarifying requirements and updating Jira via MCP, initializing a Relay session, verifying visually, and deploying live.</p>
       <div class="cta">
-        <a href="#standout" class="btn primary">Explore standout features</a>
-        <a href="#duet" class="btn">Works with Claude Duet</a>
+        <a href="#duet" class="btn primary">See the 100% automated flow</a>
+        <a href="#standout" class="btn">Standout features</a>
       </div>
     </div>
 
-    <figure class="phone-wrap" aria-label="Interactive preview of Relay sessions on a phone">
+    <figure class="phone-wrap" aria-label="Interactive preview of Relay automation on a phone">
       <div class="phone" aria-hidden="true">
         <div class="ph-top">
-          <span class="ph-repo mono" id="ph-repo">gomoku</span>
-          <span class="ph-origin mono" id="ph-origin" hidden></span>
-          <span class="ph-mode mono" id="ph-mode">Plan</span>
-          <span class="ph-net mono" id="ph-net"><i></i><span>Wi-Fi</span></span>
+          <span class="ph-repo mono" id="ph-repo">PAY-418</span>
+          <span class="ph-origin mono" id="ph-origin">Duet → Relay</span>
+          <span class="ph-mode mono exec" id="ph-mode">Auto</span>
+          <span class="ph-net mono" id="ph-net"><i></i><span>Tailnet</span></span>
         </div>
         <div class="ph-feed" id="ph-feed"></div>
-        <div class="ph-compose"><span>Message or hold mic…</span><i></i></div>
+        <div class="ph-compose"><span>Reply to Duet or hold mic…</span><i></i></div>
       </div>
 
-      <div class="ph-tabs" role="tablist" aria-label="Phone session scenarios">
-        <button type="button" role="tab" id="ph-tab-pocket" aria-selected="true" aria-controls="ph-cap" data-scene="pocket">Pocket ship</button>
-        <button type="button" role="tab" id="ph-tab-duet" aria-selected="false" aria-controls="ph-cap" tabindex="-1" data-scene="duet">Claude Duet</button>
-        <button type="button" role="tab" id="ph-tab-keepgoing" aria-selected="false" aria-controls="ph-cap" tabindex="-1" data-scene="keepgoing">Keep going</button>
+      <div class="ph-tabs" role="tablist" aria-label="Phone automation scenarios">
+        <button type="button" role="tab" id="ph-tab-duet" aria-selected="true" aria-controls="ph-cap" data-scene="duet">Jira → Deploy</button>
+        <button type="button" role="tab" id="ph-tab-pocket" aria-selected="false" aria-controls="ph-cap" tabindex="-1" data-scene="pocket">Pocket ship</button>
+        <button type="button" role="tab" id="ph-tab-continuity" aria-selected="false" aria-controls="ph-cap" tabindex="-1" data-scene="continuity">Continuity</button>
       </div>
-      <figcaption class="mono" id="ph-cap">Plan, approve, switch networks, verify in a browser, and ship from one thumb.</figcaption>
+      <figcaption class="mono" id="ph-cap">Jira task in, quick clarification with Duet, then coding, visual proof, PR, merge and deploy run automatically.</figcaption>
     </figure>
 
     <ul class="rl-facts">
-      <li><b>0</b><span>public ports on the main app</span></li>
-      <li><b>87</b><span>written specs in <code>ai_plan/</code> (01–86)</span></li>
-      <li><b>24</b><span>scoped Me-MCP tools for Claude Duet</span></li>
-      <li><b>2</b><span>coding CLIs with automatic handoff</span></li>
+      <li><b>100%</b><span>automated loop from clear Jira ticket to live deploy</span></li>
+      <li><b>0</b><span>public app ports &amp; zero agent access to secrets</span></li>
+      <li><b>2</b><span>coding engines with seamless mid-session handoff</span></li>
+      <li><b>3 s</b><span>private on-server voice transcription — audio never leaves the VM</span></li>
     </ul>
   </section>
 
@@ -73,121 +73,347 @@
     <div class="reveal">
       <p class="eyebrow mono">01 — Why it exists</p>
       <h2>Not a chat wrapper.<br>Not SSH on a small screen.</h2>
-      <p class="rl-sub">Most agent tools assume you're at a desk, watching, with the agent running as you. I built the opposite: the agent runs where it's boxed in, hands off automatically when a model hits limits, and talks cleanly to Claude Duet while I stay in charge.</p>
+      <p class="rl-sub">Most coding tools still wait for you to copy tickets, answer prompts at a desk, babysit CI, and deploy by hand. I built a system where Claude Duet owns requirement clarity, Relay owns execution and verification, and secrets stay permanently out of reach.</p>
     </div>
     <ol class="ledger">
-      <li class="reveal"><s>Sit at a desk to watch the agent work.</s><span>Plan, dictate prompts by voice, review diffs in Read or Split View, and ship from an iPhone or iPad.</span></li>
-      <li class="reveal"><s>Trust a system prompt to keep it in the folder.</s><span>Hardened container mounts, a <code>realpath</code> guard, and per-repo <code>.env</code> gates — Relay's own repo stays permanently locked.</span></li>
-      <li class="reveal"><s>Lose the run when iOS sleeps the tab or a deploy restarts the box.</s><span>An append-only SQLite event log, SSE cursor replay, and automatic turn resume survive drops, crashes and deploys.</span></li>
-      <li class="reveal"><s>Stop dead when one model hits its quota limit.</s><span>Mid-session handoff and Keep Going supervision switch from Gemini to Claude on the exact same uncommitted checkout.</span></li>
-      <li class="reveal"><s>Keep your coding server walled off from Claude Duet.</s><span>An isolated OAuth 2.1 Me-MCP edge lets Claude Duet start sessions and upload screenshots — while approvals stay strictly on your phone.</span></li>
-      <li class="reveal"><s>"It should work now."</s><span>Headless Playwright records screenshots and video inside the sandbox, streamed in an inline carousel and archived to Google Drive.</span></li>
+      <li class="reveal"><s>Copy Jira tickets into prompts and update comments by hand.</s><span>Claude Duet reads the Jira task, asks you what is ambiguous, syncs updated requirements via Jira MCP, and starts Relay automatically.</span></li>
+      <li class="reveal"><s>Babysit tests, PRs, CI checks and deploys one step at a time.</s><span>Once a task is clear, <b>Ship-by-Default</b> takes it through branch, checks, visual verification, PR, merge and live production deploy.</span></li>
+      <li class="reveal"><s>Stop dead when one AI model hits its quota limit.</s><span><b>Continuity Engine</b> hands the exact uncommitted branch to a backup engine and resumes across crashes and restarts.</span></li>
+      <li class="reveal"><s>Trust a system prompt to keep secrets safe.</s><span><b>Zero-Secret Vault</b> permanently seals <code>.env</code> files, credentials, and Relay's own core at the operating-system boundary.</span></li>
+      <li class="reveal"><s>Lose progress when iOS sleeps the tab or Wi-Fi drops.</s><span>Durable event replay picks up right where the session left off across network switches and server restarts.</span></li>
+      <li class="reveal"><s>Assume a UI change looks right because tests passed.</s><span><b>Proof Reel</b> boots headless Chromium in the sandbox and records desktop and mobile proof before anything ships.</span></li>
     </ol>
   </section>
 
-  <!-- 02 — Major capabilities: Interactive Cockpit Workbench -->
+  <!-- 02 — Claude Duet × Relay: The 100% Automated Loop -->
+  <section id="duet" class="rl-duet">
+    <div class="reveal">
+      <p class="eyebrow mono">02 — Claude Duet × Relay · 100% Automated Loop</p>
+      <h2>From Jira ticket to live deploy — <em>hands-free</em>.</h2>
+      <p class="rl-sub">When a Jira task lands, Claude Duet reads it, reaches out automatically if anything is unclear, thinks through edge cases, and writes comments and refined requirements back to Jira via Jira MCP. The moment the task is clear, Duet hands it straight to Relay over an isolated OAuth 2.1 bridge — initializing the session, building, verifying, merging, and deploying <b>100% automatically</b>.</p>
+    </div>
+
+    <div class="pipe-stage reveal">
+      <div class="pipe-rail" aria-label="Connected automation actors">
+        <div class="pipe-node" data-actor="jira">
+          <span class="mono pn-k">Source of Truth</span>
+          <b>Jira · MCP</b>
+          <span class="pn-sub mono">tickets · comments</span>
+        </div>
+        <div class="pipe-conn mono" data-conn="jira-duet" aria-hidden="true"><span>Jira MCP</span><i>⇄</i></div>
+        <div class="pipe-node" data-actor="duet">
+          <span class="mono pn-k">Triage &amp; Thinking</span>
+          <b>Claude Duet</b>
+          <span class="pn-sub mono">clarify · update spec</span>
+        </div>
+        <div class="pipe-conn mono" data-conn="duet-bridge" aria-hidden="true"><span>OAuth 2.1</span><i>⇄</i></div>
+        <div class="pipe-node edge" data-actor="bridge">
+          <span class="mono pn-k">Isolated Door</span>
+          <b>Secure Bridge</b>
+          <span class="pn-sub mono">scoped · revocable</span>
+        </div>
+        <div class="pipe-conn mono" data-conn="bridge-relay" aria-hidden="true"><span>auto launch</span><i>⇄</i></div>
+        <div class="pipe-node cockpit" data-actor="relay">
+          <span class="mono pn-k">Execution Engine</span>
+          <b>Relay Cockpit</b>
+          <span class="pn-sub mono">build · verify · deploy</span>
+        </div>
+      </div>
+
+      <div class="pipe-bar">
+        <div class="pipe-tabs" role="tablist" aria-label="Automated Jira to deploy pipeline stages">
+          <button type="button" role="tab" id="ptab-0" aria-selected="true" aria-controls="pipe-panel" data-stage="0">
+            <span class="mono">01</span><b>Jira Intake</b>
+          </button>
+          <button type="button" role="tab" id="ptab-1" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-stage="1">
+            <span class="mono">02</span><b>Clarify &amp; Sync</b>
+          </button>
+          <button type="button" role="tab" id="ptab-2" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-stage="2">
+            <span class="mono">03</span><b>Launch Relay</b>
+          </button>
+          <button type="button" role="tab" id="ptab-3" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-stage="3">
+            <span class="mono">04</span><b>Build &amp; Proof Reel</b>
+          </button>
+          <button type="button" role="tab" id="ptab-4" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-stage="4">
+            <span class="mono">05</span><b>Ship &amp; Deploy</b>
+          </button>
+        </div>
+        <button type="button" class="pipe-play mono" id="pipe-play" aria-pressed="true" aria-label="Pause automated pipeline walkthrough">
+          <span class="pp-dot" aria-hidden="true"></span><span id="pipe-play-lbl">Auto-play</span>
+        </button>
+      </div>
+
+      <div class="pipe-detail" id="pipe-panel" role="tabpanel" aria-labelledby="ptab-0">
+        <div class="pipe-copy">
+          <span class="pipe-badge mono" id="pipe-badge">Automatic Trigger</span>
+          <h3 id="pipe-title">Duet picks up the Jira ticket before you open a tab.</h3>
+          <p id="pipe-desc">The moment a task is assigned, Claude Duet reads the ticket, acceptance criteria and linked discussion through Jira MCP. Instead of guessing past an ambiguity, it reaches out directly on your phone with one sharp question.</p>
+          <ul class="pipe-chips mono" id="pipe-chips">
+            <li>Jira MCP intake</li>
+            <li>Gap detection</li>
+            <li>Proactive ping</li>
+          </ul>
+        </div>
+        <div class="pipe-console" aria-label="Example automation trace for the active stage">
+          <div class="pc-bar mono"><span id="pipe-log-title">stage 01 · PAY-418 intake</span><span class="pc-state" id="pipe-log-state">active</span></div>
+          <ol class="pipe-feed mono" id="pipe-feed">
+            <li class="dim">jira → duet · PAY-418 “Retry failed checkout webhooks”</li>
+            <li>duet · analyzing requirements &amp; prior comments</li>
+            <li class="warn">gap · backoff window &amp; max attempts unspecified</li>
+            <li class="ok">ping → reached out to Khang with 1 question</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="duet-modes reveal">
+      <article class="mode-card">
+        <p class="mono mc-k">Visual Context Relay</p>
+        <h3>Drop screenshots straight into live runs.</h3>
+        <p>When a Jira bug carries mockups or failing screenshots, Duet sends them through expiring one-time upload links that strip metadata and attach cleanly to the active coding session.</p>
+      </article>
+      <article class="mode-card">
+        <p class="mono mc-k">Supervised Autonomy</p>
+        <h3>Zero babysitting from clear spec to deploy.</h3>
+        <p>Sessions started by Duet run with <b>Continuity Engine</b> and <b>Ship-by-Default</b> armed — switching coding engines on quota limits, retrying transient crashes, and surfacing updates only when genuinely needed.</p>
+      </article>
+      <article class="mode-card">
+        <p class="mono mc-k">Shared Living Context</p>
+        <h3>Always grounded in your goals and system docs.</h3>
+        <p>Duet reads your active priorities, daily focus and searchable knowledge so ticket decisions match your standards — while proposed memory rules or outgoing email drafts always wait for your review.</p>
+      </article>
+    </div>
+
+    <div class="duet-bounds reveal">
+      <div class="bound-col can">
+        <p class="mono bound-k">Runs 100% autonomously</p>
+        <ul>
+          <li>Reading incoming Jira tasks and reaching out proactively to clarify gaps</li>
+          <li>Thinking through edge cases and syncing comments &amp; requirements back to Jira via MCP</li>
+          <li>Initializing scoped Relay coding sessions with screenshots attached automatically</li>
+          <li>Implementing on an isolated branch, failing over across engines, and recording Proof Reel</li>
+          <li>Opening the PR, waiting on green CI, squash-merging, and monitoring live production deploy</li>
+          <li>Sending final status and verification links back to Duet, Jira and your phone</li>
+        </ul>
+        <p class="mono bound-cap">End-to-end autopilot once requirements are clear · isolated OAuth 2.1 bridge</p>
+      </div>
+      <div class="bound-col locked">
+        <p class="mono bound-k">Locked &amp; human-owned</p>
+        <ul>
+          <li><code>.env</code> files and production secrets remain permanently blocked everywhere</li>
+          <li>Relay's own core repository and unpermitted folders stay completely invisible</li>
+          <li>Unexpected CI failures, destructive data changes, or cost-bearing actions pause for you</li>
+          <li>Outgoing emails, proposed memory facts and system rules always wait for your tap</li>
+          <li>One-tap global bridge kill switch and live OAuth token revocation from your phone</li>
+          <li>Main Relay cockpit stays strictly private on the Tailscale network</li>
+        </ul>
+        <p class="mono bound-cap">Permanent OS-level boundaries · zero secret exposure · instant revoke</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — Outstanding features: Five signature engines -->
+  <section id="standout" class="rl-standout">
+    <div class="reveal">
+      <p class="eyebrow mono">03 — Outstanding capabilities</p>
+      <h2>Five signature engines <em>built for real friction</em>.</h2>
+      <p class="rl-sub">Beyond day-to-day code execution, these are the five systems I designed to keep autonomous shipping reliable, private and provable — without exposing internal blueprints or trusting prompts to behave.</p>
+    </div>
+
+    <div class="plates">
+      <!-- Plate 01: Wide centerpiece — Continuity Engine -->
+      <article class="plate plate-wide reveal">
+        <div class="plate-head">
+          <p class="mono plate-k">Signature 01 · Continuity Engine</p>
+          <h3>One engine hits its limit. <em>Another finishes the branch.</em></h3>
+          <p>Autonomous runs should never stall just because one model runs out of quota or hits a transient hiccup. Continuity Engine preserves the exact uncommitted branch, distills a deterministic handoff note from local history without wasting a model call, swaps between Antigravity and Claude Code, survives server restarts, and updates Claude Duet automatically.</p>
+        </div>
+
+        <div class="handoff-demo">
+          <div class="ho-steps" role="tablist" aria-label="Continuity Engine handoff sequence">
+            <button type="button" role="tab" id="ho-tab-0" aria-selected="true" aria-controls="ho-screen" data-ho="0">
+              <span class="mono">01</span><b>Engine hits quota</b>
+            </button>
+            <button type="button" role="tab" id="ho-tab-1" aria-selected="false" aria-controls="ho-screen" tabindex="-1" data-ho="1">
+              <span class="mono">02</span><b>Instant state handoff</b>
+            </button>
+            <button type="button" role="tab" id="ho-tab-2" aria-selected="false" aria-controls="ho-screen" tabindex="-1" data-ho="2">
+              <span class="mono">03</span><b>Backup finishes branch</b>
+            </button>
+          </div>
+          <div class="ho-screen mono" id="ho-screen" role="tabpanel" aria-labelledby="ho-tab-0">
+            <div class="ho-bar"><span id="ho-label">branch · fix/webhook-retry · primary engine</span><span class="ho-state" id="ho-state">quota reached</span></div>
+            <pre id="ho-body">Primary coding engine reached its usage window mid-run.
+Working tree preserved: webhookQueue.ts (+24 −5), retry.test.ts (+31).
+Continuity Engine triggered: preparing automatic handoff.</pre>
+            <p class="ho-meta" id="ho-meta">Uncommitted files, branches, worktrees and run history stay intact.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Plate 02: Air-Gapped Voice -->
+      <article class="plate reveal">
+        <p class="mono plate-k">Signature 02 · Air-Gapped Voice</p>
+        <h3>Speak to your codebase. Audio never leaves the box.</h3>
+        <p>Mobile browsers are notorious for breaking built-in dictation inside home-screen web apps. Air-Gapped Voice runs private Whisper transcription inside a fully network-isolated container on the same VM, powering crisp tap-to-talk prompts and hands-free turn-by-turn conversations on iPhone and iPad.</p>
+        <div class="signal-strip mono" aria-label="Voice signal path">
+          <span>iPhone Audio</span><i>→</i><span>Local Link</span><i>→</i><span>Offline Whisper</span>
+        </div>
+        <div class="bench-stat">
+          <b>16 s → 3 s</b>
+          <span>11 s clip on Arm64 CPU after dynamic window tuning</span>
+        </div>
+      </article>
+
+      <!-- Plate 03: Proof Reel -->
+      <article class="plate reveal">
+        <p class="mono plate-k">Signature 03 · Proof Reel</p>
+        <h3>Watch the fix run before and after it ships.</h3>
+        <p>Green unit tests don't catch broken mobile spacing. Proof Reel boots headless Chromium inside the sandbox, captures desktop and phone screenshots alongside recorded video, streams them in an inline swipeable carousel, archives them to private Google Drive, and pings your lock screen when ready.</p>
+        <div class="filmstrip" aria-hidden="true">
+          <div class="fs-frame fs-vid"><span class="mono">video · 720p</span><i class="fs-play"></i></div>
+          <div class="fs-frame"><span class="mono">desktop</span><div class="fs-bars"><i></i><i></i><i></i></div></div>
+          <div class="fs-frame"><span class="mono">390 px</span><div class="fs-bars"><i></i><i></i></div></div>
+        </div>
+        <p class="plate-foot mono">Least-privilege Drive storage · swipeable inline viewer · lock-screen alert</p>
+      </article>
+
+      <!-- Plate 04: Living Memory -->
+      <article class="plate reveal">
+        <p class="mono plate-k">Signature 04 · Living Memory</p>
+        <h3>Remembers what you decide. Holds what it infers.</h3>
+        <p>Exact local records pair with cloud vector semantic search and a linked graph of living Markdown <em>Makes</em>. Incoming emails are quarantined inside untrusted boundaries — an external message can draft a suggested reply, never rewrite your memory or send mail without your confirmation.</p>
+        <div class="auth-split">
+          <div>
+            <span class="mono as-k ok">You decided</span>
+            <p>Saved immediately with instant undo across sessions.</p>
+          </div>
+          <div>
+            <span class="mono as-k warn">Inferred / external</span>
+            <p>Quarantined for review; drafts wait for your tap to send.</p>
+          </div>
+        </div>
+        <p class="plate-foot mono">Hybrid local + vector recall · linked knowledge graph · human-confirmed sends</p>
+      </article>
+
+      <!-- Plate 05: Zero-Secret Vault -->
+      <article class="plate reveal">
+        <p class="mono plate-k">Signature 05 · Zero-Secret Vault</p>
+        <h3>Secrets stay sealed. Not even the agent can peek.</h3>
+        <p>Every coding agent, file explorer, git view and external bridge is permanently barred from reading or editing <code>.env</code> files and production credentials. Combined with an allowlisted egress firewall, fail-closed output redaction and a permanently locked core repository, security holds even when a model misbehaves.</p>
+        <div class="repo-matrix mono" aria-label="Permanent isolation posture across repositories">
+          <div class="rm-row rm-head"><span>Workspace</span><span>Secrets</span><span>Sandbox</span><span>Duet</span></div>
+          <div class="rm-row"><span>product-app</span><span class="off">sealed</span><span class="on">isolated</span><span class="on">opted-in</span></div>
+          <div class="rm-row locked"><span>relay-core</span><span class="off">sealed</span><span class="off">locked</span><span class="off">locked</span></div>
+        </div>
+        <p class="plate-foot mono">Zero .env editing anywhere · allowlisted egress · fail-closed redaction</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 — Major capabilities: Interactive Cockpit Workbench -->
   <section id="capabilities" class="rl-bench-sec">
     <div class="reveal">
-      <p class="eyebrow mono">02 — Major capabilities</p>
-      <h2>Four systems, <em>one mobile cockpit</em>.</h2>
-      <p class="rl-sub">What started as a remote control for a single coding CLI grew into four tightly integrated workspaces — all reachable over one private Tailscale app.</p>
+      <p class="eyebrow mono">04 — Major capabilities</p>
+      <h2>Four workspaces, <em>one private cockpit</em>.</h2>
+      <p class="rl-sub">What started as a mobile remote for coding grew into four tightly integrated systems — reachable only over a private Tailscale network.</p>
     </div>
 
     <div class="bench reveal">
       <div class="bench-tabs" role="tablist" aria-label="Major capability pillars">
         <button type="button" role="tab" id="btab-code" aria-selected="true" aria-controls="bpanel-code" data-bench="code">
-          <span class="mono">01</span><b>Code &amp; Ship</b>
+          <span class="mono">01</span><b>Pocket Studio</b>
         </button>
         <button type="button" role="tab" id="btab-dual" aria-selected="false" aria-controls="bpanel-dual" tabindex="-1" data-bench="dual">
-          <span class="mono">02</span><b>Dual &amp; Brain</b>
+          <span class="mono">02</span><b>Dual Workspace</b>
         </button>
         <button type="button" role="tab" id="btab-phone" aria-selected="false" aria-controls="bpanel-phone" tabindex="-1" data-bench="phone">
-          <span class="mono">03</span><b>Phone-First Craft</b>
+          <span class="mono">03</span><b>Touch-First Craft</b>
         </button>
         <button type="button" role="tab" id="btab-ops" aria-selected="false" aria-controls="bpanel-ops" tabindex="-1" data-bench="ops">
-          <span class="mono">04</span><b>Observe &amp; Operate</b>
+          <span class="mono">04</span><b>Mission Control</b>
         </button>
       </div>
 
-      <!-- Panel 1: Code & Ship -->
+      <!-- Panel 1: Pocket Studio -->
       <div class="bench-panel" role="tabpanel" id="bpanel-code" aria-labelledby="btab-code">
         <div class="bench-copy">
           <h3>Plan, edit, test and ship from a sofa.</h3>
-          <p class="bench-lead">Drive Antigravity and Claude Code over the Agent Client Protocol with full repository tooling built straight into the browser. Every commit, push and PR goes through a relay-held broker that waits for your tap.</p>
+          <p class="bench-lead">Drive Antigravity and Claude Code with full repository tooling built directly into the browser. Choose step-by-step review or arm Ship-by-Default inside the exact same sandbox.</p>
           <ul class="bench-list">
             <li>
-              <b>Multi-agent ACP cockpit</b>
-              <span>Provider-reported models, effort levels, slash commands, context meter and live usage quotas for Antigravity and Claude Code.</span>
-              <span class="bench-tags mono">agy acp · claude-agent-acp</span>
+              <b>Multi-engine studio</b>
+              <span>Live model pickers, effort controls, slash commands, context meter and quota tracking across Antigravity and Claude Code.</span>
+              <span class="bench-tags mono">Antigravity · Claude Code</span>
             </li>
             <li>
-              <b>Plan mode &amp; tiered approvals</b>
-              <span>Explore read-only first, approve a plan once, and choose Ask, Auto or Full auto per session inside the same sandbox.</span>
-              <span class="bench-tags mono">plan / execute · tier 0–2</span>
+              <b>Plan mode &amp; Ship-by-Default</b>
+              <span>Explore read-only before editing, or switch a session to full autopilot from clear ticket to merged PR and live deploy.</span>
+              <span class="bench-tags mono">plan / auto · CI to deploy</span>
             </li>
             <li>
-              <b>Git Inspector, editor &amp; mobile terminal</b>
-              <span>Diffs, single-file revert, CodeMirror 6 and xterm.js with a thumb key bar (Tab, List, sticky Ctrl, Copy, Paste).</span>
+              <b>Git Inspector, editor &amp; quick-key terminal</b>
+              <span>Visual diffs, single-file revert, CodeMirror 6 and xterm.js with a thumb key bar (Tab, List, sticky Ctrl, Copy, Paste).</span>
               <span class="bench-tags mono">CodeMirror 6 · xterm.js</span>
             </li>
             <li>
-              <b>Custom sandboxes &amp; opt-in Server Shell</b>
-              <span>Per-repo <code>.relay/sandbox.Dockerfile</code> layers on approval, plus a gated host shell in Settings for nginx, certbot and deploys.</span>
-              <span class="bench-tags mono">sandbox.Dockerfile · host shell</span>
+              <b>Custom sandboxes &amp; touch Server Console</b>
+              <span>Per-repo sandbox toolchains plus a full-screen, opt-in host console on iPhone and iPad for nginx, certificates and live ops.</span>
+              <span class="bench-tags mono">isolated images · mobile shell</span>
             </li>
           </ul>
         </div>
-        <aside class="bench-view" aria-label="Example Git diff and mobile terminal key bar">
-          <div class="bv-bar mono"><span>diff · src/board.tsx</span><span class="bv-ok">+18 −4</span></div>
+        <aside class="bench-view" aria-label="Example Git diff and mobile terminal quick-key bar">
+          <div class="bv-bar mono"><span>diff · webhookQueue.ts</span><span class="bv-ok">+24 −5</span></div>
           <div class="bv-code mono">
-            <div class="ln m">@@ -42,6 +42,9 @@ function syncBoard()</div>
-            <div class="ln d">− setCells(emptyBoard());</div>
-            <div class="ln a">+ const prev = boardRef.current;</div>
-            <div class="ln a">+ setCells(mergeSnapshot(prev, next));</div>
-            <div class="ln">  scheduleMeasure();</div>
+            <div class="ln m">@@ -42,6 +42,9 @@ function scheduleRetry()</div>
+            <div class="ln d">− return retryImmediate(job);</div>
+            <div class="ln a">+ const delay = nextBackoff(job.attempts);</div>
+            <div class="ln a">+ return enqueueAfter(job, delay);</div>
+            <div class="ln">  recordAttempt(job.id);</div>
           </div>
           <div class="bv-divider"></div>
-          <div class="bv-bar mono"><span>repo shell · gomoku</span><span>ready</span></div>
+          <div class="bv-bar mono"><span>mobile terminal · product-app</span><span>ready</span></div>
           <div class="bv-keys mono" aria-hidden="true">
-            <span>Tab</span><span>List</span><span class="on">Ctrl</span><span>Esc</span><span>↑</span><span>↓</span><span>Paste</span>
+            <span>Tab</span><span>List</span><span class="on">Ctrl</span><span>Copy</span><span>Paste</span><span>Esc</span><span>↑</span>
           </div>
-          <p class="bv-foot mono">GitHub token stays on the relay · PR waits for your tap</p>
+          <p class="bv-foot mono">Git credentials stay outside every sandbox · secrets sealed</p>
         </aside>
       </div>
 
-      <!-- Panel 2: Dual & Brain -->
+      <!-- Panel 2: Dual Workspace -->
       <div class="bench-panel" role="tabpanel" id="bpanel-dual" aria-labelledby="btab-dual" hidden>
         <div class="bench-copy">
-          <h3>One workspace for your repos, notes and day.</h3>
-          <p class="bench-lead">Dual turns Relay from a coding tool into an everyday workspace backed by exact SQLite records and Oracle Autonomous DB 26ai semantic search. You stay the authority on every saved fact, completed task and outgoing email.</p>
+          <h3>One space for your repos, notes and day.</h3>
+          <p class="bench-lead">Dual blends coding workflows with an everyday personal workspace backed by exact local records and cloud semantic search. You stay the authority on every saved decision, finished task and outgoing email.</p>
           <ul class="bench-list">
             <li>
-              <b>Everything-as-memory &amp; goals</b>
-              <span>Your own statements save immediately with Undo; anything an agent infers waits for approval beside your active goals and daily focus.</span>
-              <span class="bench-tags mono">auto-save + undo · pending guesses</span>
+              <b>Living Memory &amp; daily goals</b>
+              <span>Your own statements save immediately with Undo; inferred notes wait politely for review beside your active priorities and focus.</span>
+              <span class="bench-tags mono">auto-save + undo · review queue</span>
             </li>
             <li>
-              <b>Makes &amp; Tasks agent</b>
-              <span>Living Markdown artifacts (Makes) with revision history, driven by a Tasks agent with step timelines, question cards and restart resume — only you mark Done.</span>
+              <b>Makes &amp; autonomous Tasks agent</b>
+              <span>Living Markdown artifacts (Makes) with revision history, driven by a Tasks agent with step timelines and restart resume — only you mark Done.</span>
               <span class="bench-tags mono">Makes · step timeline · user-only Done</span>
             </li>
             <li>
-              <b>Oracle 26ai Second Brain &amp; Ask Brain</b>
-              <span>SQLite FTS5 plus hybrid 1,200-char chunk embeddings and a <code>[[wikilinks]]</code> graph across sessions, notes, files and verification runs.</span>
-              <span class="bench-tags mono">FTS5 · VECTOR_EMBEDDING · Ask Brain</span>
+              <b>Hybrid Second Brain recall</b>
+              <span>Instant full-text search fused with semantic vector matching and linked notes across sessions, decisions and Proof Reel runs.</span>
+              <span class="bench-tags mono">SQLite · Oracle 26ai</span>
             </li>
             <li>
-              <b>Live connectors, Mail Watcher &amp; Learn</b>
-              <span>Read-only Gmail, Calendar and YouTube lookups, 2-hour Mail Watcher drafts, confirmed-only Gmail sends, and study goals with Python/JS browser exercises.</span>
-              <span class="bench-tags mono">Gmail fence · 2h watcher · Learn</span>
+              <b>Connectors, Inbox Watcher &amp; Learn</b>
+              <span>Read-only Gmail, Calendar and YouTube context, scheduled reply drafts waiting for your tap, and study goals with interactive browser exercises.</span>
+              <span class="bench-tags mono">fenced mail · Learn labs</span>
             </li>
           </ul>
         </div>
-        <aside class="bench-view" aria-label="Example Dual memory, Make, and Task timeline readout">
-          <div class="bv-bar mono"><span>Dual · Everything</span><span class="bv-ok">2 indexes live</span></div>
+        <aside class="bench-view" aria-label="Example Dual workspace memory and task timeline readout">
+          <div class="bv-bar mono"><span>Dual · Everything</span><span class="bv-ok">hybrid recall live</span></div>
           <div class="bv-split">
-            <div><span class="mono bv-k">SQLite exact</span><b>Goals, tasks &amp; facts</b></div>
-            <div><span class="mono bv-k">Oracle 26ai</span><b>1,200-ch RAG chunks</b></div>
+            <div><span class="mono bv-k">Exact memory</span><b>Goals, tasks &amp; facts</b></div>
+            <div><span class="mono bv-k">Semantic search</span><b>Oracle 26ai vectors</b></div>
           </div>
           <div class="bv-item">
             <span class="mono bv-k">Task · active</span>
@@ -198,15 +424,15 @@
               <span>Save as Make</span>
             </div>
           </div>
-          <p class="bv-foot mono">Agent guesses wait for approval · Gmail sends require in-card confirm</p>
+          <p class="bv-foot mono">Inferred facts wait for review · email sends require direct confirmation</p>
         </aside>
       </div>
 
-      <!-- Panel 3: Phone-First Craft -->
+      <!-- Panel 3: Touch-First Craft -->
       <div class="bench-panel" role="tabpanel" id="bpanel-phone" aria-labelledby="btab-phone" hidden>
         <div class="bench-copy">
           <h3>Engineered for iPhone portrait and iPad split panes.</h3>
-          <p class="bench-lead">Desktop demos are forgiving. iOS home-screen web apps suspend tabs, jump between Wi-Fi and 5G, and break naive scrolling — so Relay was built around those constraints from day one.</p>
+          <p class="bench-lead">Desktop demos are forgiving. Mobile web apps sleep in the background, hop between Wi-Fi and 5G, and fight virtual keyboards — so Relay was built around those realities from day one.</p>
           <ul class="bench-list">
             <li>
               <b>Read Mode, Wide &amp; Split View</b>
@@ -214,283 +440,96 @@
               <span class="bench-tags mono">Read Mode · Split View</span>
             </li>
             <li>
-              <b>Full-screen editor &amp; Liquid Glass dock</b>
-              <span>Keyboard-safe full-screen prompt editing for long instructions on phones, plus a frosted capsule dock with directional tab transitions.</span>
-              <span class="bench-tags mono">iOS safe-area · sliding lens</span>
+              <b>Full-screen composer &amp; Liquid Glass dock</b>
+              <span>Keyboard-safe full-screen prompt editing for long instructions on phones, plus a frosted capsule dock with directional transitions.</span>
+              <span class="bench-tags mono">safe-area · sliding lens</span>
             </li>
             <li>
-              <b>Inline media carousel &amp; pinch-to-zoom</b>
-              <span>Swipe through verification videos and screenshots right in chat, tap for the full viewer, and swipe down to close.</span>
-              <span class="bench-tags mono">media cards · HEIC normalize</span>
+              <b>Inline Proof Reel carousel</b>
+              <span>Swipe through verification videos and screenshots directly in chat, pinch to zoom, and swipe down to dismiss.</span>
+              <span class="bench-tags mono">media cards · mobile optimize</span>
             </li>
             <li>
-              <b>Zero-loss SSE replay &amp; Web Push</b>
-              <span>IndexedDB stores the exact event cursor across tab sleep and network switches; Web Push pings your lock screen when input is needed.</span>
-              <span class="bench-tags mono">Last-Event-ID · Web Push</span>
+              <b>Zero-loss reconnect &amp; Web Push</b>
+              <span>Browser-persisted replay cursors bridge tab sleep and network switches cleanly; lock-screen Web Push pings only when you need to look.</span>
+              <span class="bench-tags mono">SSE replay · Web Push</span>
             </li>
           </ul>
         </div>
-        <aside class="bench-view" aria-label="Example iPad Split View and SSE cursor state">
-          <div class="bv-bar mono"><span>iPad · Split View</span><span class="bv-ok">cursor #1,284</span></div>
+        <aside class="bench-view" aria-label="Example iPad Split View and replay state">
+          <div class="bv-bar mono"><span>iPad · Split View</span><span class="bv-ok">stream synced</span></div>
           <div class="bv-panes">
-            <div class="bv-pane"><span class="mono bv-k">Chat</span><p>Keep reconnect state and run Playwright checks.</p><span class="bv-chip mono">Read Mode</span></div>
-            <div class="bv-pane"><span class="mono bv-k">Verify</span><div class="bv-strip" aria-hidden="true"><i></i><i></i></div><span class="bv-chip mono ok">2 captures</span></div>
+            <div class="bv-pane"><span class="mono bv-k">Chat</span><p>Ship webhook retry fix and verify responsive layouts.</p><span class="bv-chip mono">Read Mode</span></div>
+            <div class="bv-pane"><span class="mono bv-k">Proof Reel</span><div class="bv-strip" aria-hidden="true"><i></i><i></i></div><span class="bv-chip mono ok">2 captures</span></div>
           </div>
           <div class="bv-dock mono" aria-hidden="true">
             <span>Agent</span><span class="on">Dual</span><span>Tasks</span><span>Monitor</span>
           </div>
-          <p class="bv-foot mono">Wi-Fi → 5G → replay from exact SQLite event id</p>
+          <p class="bv-foot mono">Wi-Fi → 5G → seamless replay without a single missing line</p>
         </aside>
       </div>
 
-      <!-- Panel 4: Observe & Operate -->
+      <!-- Panel 4: Mission Control -->
       <div class="bench-panel" role="tabpanel" id="bpanel-ops" aria-labelledby="btab-ops" hidden>
         <div class="bench-copy">
-          <h3>Every container, call and deploy is measurable.</h3>
-          <p class="bench-lead">When you self-host coding agents, black boxes fail silently. Relay ships built-in telemetry, unified audit logs, an always-current System Guide, and automated off-box recovery.</p>
+          <h3>Monitor, logs, docs and self-healing deploys in one tab.</h3>
+          <p class="bench-lead">Self-hosted automation shouldn't run blind. Mission Control unifies server health, searchable audit logs, living documentation and automated disk hygiene on one screen.</p>
           <ul class="bench-list">
             <li>
-              <b>Monitor tab &amp; on-demand benchmarks</b>
-              <span>Live host CPU, memory, swap and per-container Docker stats, plus SQLite, FTS5, disk, <code>git status</code> and sandbox startup benchmarks with 10-run trends.</span>
-              <span class="bench-tags mono">/api/server-metrics · 10-run trend</span>
+              <b>Unified Monitor &amp; Logs</b>
+              <span>Live host CPU, memory, swap and container health sit alongside a searchable audit timeline filterable by source and bridge call kind.</span>
+              <span class="bench-tags mono">live metrics · audit filter</span>
             </li>
             <li>
-              <b>Unified Logs tab</b>
-              <span>One searchable timeline merging MCP audit calls with approval, git and broker history — filterable by source, level, kind and time window.</span>
-              <span class="bench-tags mono">mcp_audit_log · broker_audit</span>
+              <b>On-demand zero-model benchmarks</b>
+              <span>Measure storage, search, disk, git and sandbox startup speed with 10-run historical trends — without spending a single model token.</span>
+              <span class="bench-tags mono">10-run trend · instant</span>
             </li>
             <li>
-              <b>Live System Guide &amp; decision timeline</b>
-              <span>The app renders <code>docs/architecture/</code> Mermaid diagrams and plans directly in-app; CI fails if a diagram breaks or a plan is missing.</span>
-              <span class="bench-tags mono">GuideDocs.test.ts · 87 specs</span>
+              <b>Living System Guide</b>
+              <span>Interactive architecture diagrams rendered right inside the app and verified in CI so documentation never drifts from production.</span>
+              <span class="bench-tags mono">Mermaid · CI verified</span>
             </li>
             <li>
-              <b>Nightly OCI backups &amp; graceful deploys</b>
-              <span>Dated snapshots, incremental session archives and auto-rollback deploys that drain running turns and resume them after restart.</span>
-              <span class="bench-tags mono">OCI Object Storage · auto-resume</span>
+              <b>Self-maintaining deploys &amp; cloud backups</b>
+              <span>Graceful drain and auto-resume across restarts, automated Docker build-cache capping, auto-rollback health checks and nightly cloud archives.</span>
+              <span class="bench-tags mono">cache cap · auto-rollback</span>
             </li>
           </ul>
         </div>
-        <aside class="bench-view" aria-label="Example Monitor benchmark and audit log preview">
-          <div class="bv-bar mono"><span>Monitor · Benchmark</span><span class="bv-ok">no model calls</span></div>
+        <aside class="bench-view" aria-label="Example Monitor benchmark and unified audit timeline">
+          <div class="bv-bar mono"><span>Monitor · Benchmarks</span><span class="bv-ok">no model calls</span></div>
           <div class="bv-metrics mono">
-            <div><span>SQLite commit</span><b>0.8 ms</b></div>
-            <div><span>sandbox start</span><b>1.4 s</b></div>
-            <div><span>git status</span><b>38 ms</b></div>
-            <div><span>FTS5 search</span><b>2.1 ms</b></div>
+            <div><span>Storage commit</span><b>0.8 ms</b></div>
+            <div><span>Sandbox start</span><b>1.4 s</b></div>
+            <div><span>Git status</span><b>38 ms</b></div>
+            <div><span>Full-text search</span><b>2.1 ms</b></div>
           </div>
           <div class="bv-divider"></div>
           <div class="bv-log mono">
-            <div><span class="ok">200</span> me_create_session <em>mcp</em></div>
-            <div><span class="ok">200</span> me_upload_image <em>mcp</em></div>
-            <div><span class="warn">403</span> env write: relay repo <em>guard</em></div>
+            <div><span class="ok">ok</span> session started · PAY-418 <em>bridge</em></div>
+            <div><span class="ok">ok</span> screenshot attached <em>bridge</em></div>
+            <div><span class="warn">blk</span> secret file access denied <em>vault</em></div>
           </div>
-          <p class="bv-foot mono">Graceful drain · automatic turn resume · nightly OCI archive</p>
+          <p class="bv-foot mono">Graceful drain · bounded build cache · nightly off-box backups</p>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- 03 — Outstanding features: Five differentiators -->
-  <section id="standout" class="rl-standout">
-    <div class="reveal">
-      <p class="eyebrow mono">03 — What sets it apart</p>
-      <h2>Five capabilities you rarely see <em>in one tool</em>.</h2>
-      <p class="rl-sub">Beyond solid day-to-day execution, these are the five engineering problems I solved end to end so Relay stays reliable under real-world friction.</p>
-    </div>
-
-    <div class="plates">
-      <!-- Plate 01: Full-width centerpiece — Interactive Handoff & Keep Going -->
-      <article class="plate plate-wide reveal">
-        <div class="plate-head">
-          <p class="mono plate-k">Standout 01 · Plans 66 &amp; 77</p>
-          <h3>One agent hits quota. <em>Another finishes the branch.</em></h3>
-          <p>A turn stops halfway when a model runs out of tokens, loses auth or crashes. On supervised sessions, Relay detects the failure kind, builds a deterministic handoff note straight from SQLite — no LLM call needed — swaps from Antigravity to Claude Code on the exact uncommitted checkout, retries transient crashes twice, resumes across deploys, and reports every step to Claude Duet.</p>
-        </div>
-
-        <div class="handoff-demo">
-          <div class="ho-steps" role="tablist" aria-label="Mid-session handoff sequence">
-            <button type="button" role="tab" id="ho-tab-0" aria-selected="true" aria-controls="ho-screen" data-ho="0">
-              <span class="mono">01</span><b>Antigravity hits quota</b>
-            </button>
-            <button type="button" role="tab" id="ho-tab-1" aria-selected="false" aria-controls="ho-screen" tabindex="-1" data-ho="1">
-              <span class="mono">02</span><b>Deterministic handoff note</b>
-            </button>
-            <button type="button" role="tab" id="ho-tab-2" aria-selected="false" aria-controls="ho-screen" tabindex="-1" data-ho="2">
-              <span class="mono">03</span><b>Claude Code resumes checkout</b>
-            </button>
-          </div>
-          <div class="ho-screen mono" id="ho-screen" role="tabpanel" aria-labelledby="ho-tab-0">
-            <div class="ho-bar"><span id="ho-label">session · gomoku · provider: agy</span><span class="ho-state" id="ho-state">out_of_tokens</span></div>
-            <pre id="ho-body">[turn_error] Antigravity CLI reached its usage limit mid-run.
-Working tree preserved: src/board.tsx (+18 −4), src/socket.ts (+6 −2).
-Session supervisor triggered: switching agent (attempt 1 of 3).</pre>
-            <p class="ho-meta" id="ho-meta">Keeps uncommitted files, branches, worktrees, queue and approvals log untouched.</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- Plate 02: Local whisper.cpp Voice -->
-      <article class="plate reveal">
-        <p class="mono plate-k">Standout 02 · Plans 46 &amp; 47</p>
-        <h3>Talk to your codebase. Audio never leaves the VM.</h3>
-        <p>WebKit breaks <code>SpeechRecognition</code> inside iOS home-screen web apps. So I run <code>whisper.cpp</code> (<code>small q8_0</code>) inside a <code>network_mode: none</code> container over a private Unix socket, with an AudioWorklet WAV recorder and a hands-free turn-by-turn voice loop for both agents.</p>
-        <div class="signal-strip mono" aria-label="Voice signal path and Arm64 benchmark">
-          <span>iPhone WAV</span><i>→</i><span>Unix sock</span><i>→</i><span>relay-speech (no net)</span>
-        </div>
-        <div class="bench-stat">
-          <b>16 s → 3 s</b>
-          <span>11 s clip on Arm64 CPU after dynamic <code>audio_ctx</code> window sizing</span>
-        </div>
-      </article>
-
-      <!-- Plate 03: Browser-recorded verification -->
-      <article class="plate reveal">
-        <p class="mono plate-k">Standout 03 · Plans 29, 30, 69 &amp; 70</p>
-        <h3>Watch the fix run before you tap push.</h3>
-        <p>UI changes don't end at "tests pass." Headless Playwright Chromium runs inside the sandbox, records desktop and mobile screenshots and video, streams them in an inline swipeable carousel, files them in Google Drive under <code>drive.file</code> scope, and sends a <code>verification_ready</code> lock-screen alert.</p>
-        <div class="filmstrip" aria-hidden="true">
-          <div class="fs-frame fs-vid"><span class="mono">video · 720p</span><i class="fs-play"></i></div>
-          <div class="fs-frame"><span class="mono">desktop</span><div class="fs-bars"><i></i><i></i><i></i></div></div>
-          <div class="fs-frame"><span class="mono">390 px</span><div class="fs-bars"><i></i><i></i></div></div>
-        </div>
-        <p class="plate-foot mono">least-privilege drive.file · swipeable viewer · push alert</p>
-      </article>
-
-      <!-- Plate 04: Hybrid Second Brain + Injection Fencing -->
-      <article class="plate reveal">
-        <p class="mono plate-k">Standout 04 · Plans 32, 48, 64, 68, 73 &amp; 74</p>
-        <h3>Remembers what you say. Holds what it guesses.</h3>
-        <p>SQLite holds exact goals, facts and undoable saves; Oracle ADB 26ai indexes 1,200-char windows with <code>VECTOR_EMBEDDING</code> and a <code>[[wikilinks]]</code> graph. External emails are stripped and wrapped inside untrusted fences — an email can never inject a memory or send a reply on its own.</p>
-        <div class="auth-split">
-          <div>
-            <span class="mono as-k ok">You said</span>
-            <p>Saved immediately to SQLite with Undo.</p>
-          </div>
-          <div>
-            <span class="mono as-k warn">Agent / mail</span>
-            <p>Fenced in <code>&lt;&lt;&lt;EMAILS&gt;&gt;&gt;</code>; drafts wait for your confirm.</p>
-          </div>
-        </div>
-        <p class="plate-foot mono">SQLite exact + Oracle 26ai vectors · Gmail send only on card confirm</p>
-      </article>
-
-      <!-- Plate 05: Surgical per-repo permissions & secret redactor -->
-      <article class="plate reveal">
-        <p class="mono plate-k">Standout 05 · Plans 28 &amp; 82</p>
-        <h3>Open <code>.env</code> for a side project. Lock the relay itself forever.</h3>
-        <p>Granular switches open <code>.env</code> files or hidden CI config per repo while blocking <code>.git/</code>, cloud credentials and agent config everywhere. The relay's own repo stays permanently locked (<code>403</code>), and every broker or MCP reply passes a fail-closed secret redactor.</p>
-        <div class="repo-matrix mono" aria-label="Example per-repo permission matrix">
-          <div class="rm-row rm-head"><span>Repo</span><span>.env</span><span>CI</span><span>Duet</span></div>
-          <div class="rm-row"><span>my-side-app</span><span class="on">on</span><span class="on">on</span><span class="on">on</span></div>
-          <div class="rm-row locked"><span>system-relay-agent</span><span class="off">403</span><span class="off">403</span><span class="off">403</span></div>
-        </div>
-        <p class="plate-foot mono">fail-closed redactor: ghp_, sk-ant-, AIza, rmcp_, PEM, JWT</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- 04 — Works with Claude Duet -->
-  <section id="duet" class="rl-duet">
-    <div class="reveal">
-      <p class="eyebrow mono">04 — Works with Claude Duet</p>
-      <h2>Think in <em>Claude Duet</em>. Ship safely in Relay.</h2>
-      <p class="rl-sub">Claude Duet excels at wide context and planning across your day. Relay excels at executing real code inside locked-down containers on your VM. Together — over an isolated OAuth 2.1 + PKCE Me-MCP bridge — Duet can orchestrate work end to end while your phone keeps every approval.</p>
-    </div>
-
-    <div class="duet-stage reveal">
-      <div class="duet-tabs" role="tablist" aria-label="Claude Duet integration workflows">
-        <button type="button" role="tab" id="dtab-sessions" aria-selected="true" aria-controls="dpanel" data-duet="sessions">
-          <b>Drive coding sessions</b><span class="mono">mcp.sessions</span>
-        </button>
-        <button type="button" role="tab" id="dtab-images" aria-selected="false" aria-controls="dpanel" tabindex="-1" data-duet="images">
-          <b>Send screenshots cleanly</b><span class="mono">upload link</span>
-        </button>
-        <button type="button" role="tab" id="dtab-env" aria-selected="false" aria-controls="dpanel" tabindex="-1" data-duet="env">
-          <b>Write <code>.env</code> keys safely</b><span class="mono">mcp.repo_env</span>
-        </button>
-        <button type="button" role="tab" id="dtab-context" aria-selected="false" aria-controls="dpanel" tabindex="-1" data-duet="context">
-          <b>Share context &amp; drafts</b><span class="mono">profile · guide</span>
-        </button>
-      </div>
-
-      <div class="duet-body" id="dpanel" role="tabpanel" aria-labelledby="dtab-sessions">
-        <div class="duet-bridge" aria-label="Three-lane Me-MCP bridge flow">
-          <div class="duet-lane" id="dl-duet">
-            <span class="mono dl-k">Client</span>
-            <b>Claude Duet</b>
-            <span class="dl-sub mono" id="dl-duet-sub">OAuth 2.1 · PKCE</span>
-          </div>
-          <div class="duet-arrow mono" id="da-left" aria-hidden="true">
-            <span id="da-left-lbl">me_create_session</span>
-            <i>⇄</i>
-          </div>
-          <div class="duet-lane edge" id="dl-edge">
-            <span class="mono dl-k">Isolated Edge</span>
-            <b>Me-MCP · <code>:8788</code></b>
-            <span class="dl-sub mono" id="dl-edge-sub">unix mcp.sock · never :8787</span>
-          </div>
-          <div class="duet-arrow mono" id="da-right" aria-hidden="true">
-            <span id="da-right-lbl">internal WeakSet</span>
-            <i>⇄</i>
-          </div>
-          <div class="duet-lane" id="dl-relay">
-            <span class="mono dl-k">Execution + Owner</span>
-            <b>Relay &amp; iPhone</b>
-            <span class="dl-sub mono" id="dl-relay-sub">MCP · Claude · Keep going</span>
-          </div>
-        </div>
-
-        <ol class="duet-trace" id="duet-trace">
-          <li><span class="mono">01</span><div><b>Flip access next to the repo</b><span>Turn on “Claude Duet can run sessions here” in Working Folder &amp; Scope. Any repo you didn't switch on returns “not found”.</span></div></li>
-          <li><span class="mono">02</span><div><b>Start &amp; supervise automatically</b><span><code>me_create_session</code> launches an <code>MCP · Claude</code> session with Keep going on — quota handoff and crash retries happen without babysitting.</span></div></li>
-          <li><span class="mono">03</span><div><b>Surface only what needs you</b><span><code>me_get_session_updates</code> reports <code>needs_you</code>, <code>switched_agent</code>, <code>failed</code> or <code>verification_ready</code> so your phone handles approvals and watches the video.</span></div></li>
-        </ol>
-        <p class="duet-note mono" id="duet-note">Plans 72, 75, 77 &amp; 79 · 20 new sessions &amp; 200 messages / 24h · live token revocation</p>
-      </div>
-    </div>
-
-    <div class="duet-bounds reveal">
-      <div class="bound-col can">
-        <p class="mono bound-k">What Claude Duet can do</p>
-        <ul>
-          <li>Start, continue and stop coding sessions in allowed repos</li>
-          <li>Upload screenshots via 10-minute one-time links (≤ 15 MB, EXIF stripped)</li>
-          <li>List key names and write <code>.env</code> keys straight to disk on opted-in repos</li>
-          <li>Read goals, daily focus, Second Brain memory and the live System Guide</li>
-          <li>File pending facts, rules, tasks and Gmail reply drafts for review</li>
-          <li>Track Keep Going recovery steps and verification-ready proof</li>
-        </ul>
-        <p class="mono bound-cap">Per-client rolling 24h caps: 20 sessions · 200 messages · 200 images</p>
-      </div>
-      <div class="bound-col locked">
-        <p class="mono bound-k">What stays strictly on your phone</p>
-        <ul>
-          <li>Approving Tier 1/2 commands, deletes, pushes, PRs and unknown egress hosts</li>
-          <li>Answering agent question cards inside a waiting session</li>
-          <li>Changing autonomy levels or flipping per-repo access switches</li>
-          <li>Confirming any Gmail reply send (no MCP tool can answer a card)</li>
-          <li>Deleting sessions or touching <code>system-relay-agent</code> (hard <code>403</code>)</li>
-          <li>Pulling the instant global <code>503</code> Me-MCP kill switch</li>
-        </ul>
-        <p class="mono bound-cap">Main Relay UI stays tailnet-only · 15-min access + rotating refresh tokens</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 — Architecture: follow one prompt -->
+  <!-- 05 — System Flow: follow one automated task -->
   <section id="route" class="rl-route-head">
     <div class="reveal">
-      <p class="eyebrow mono">05 — Architecture</p>
-      <h2>Follow one prompt from my phone <em>and back</em>.</h2>
-      <p class="rl-sub">Four core containers plus an optional isolated Me-MCP edge on one Oracle Cloud VM, with zero host ports published for the main app. Scroll through all seven stops — the diagram follows along.</p>
+      <p class="eyebrow mono">05 — System flow</p>
+      <h2>Follow one automated task <em>from Jira to live</em>.</h2>
+      <p class="rl-sub">Every service lives inside clean container boundaries on one Oracle Cloud VM, with zero public ports on the main app. Scroll through all seven stops — the diagram traces the loop.</p>
     </div>
   </section>
 
   <div class="route">
-    <aside class="map-wrap" aria-label="System architecture diagram, highlighting the active stop">
+    <aside class="map-wrap" aria-label="System flow diagram highlighting the active stop">
       <svg class="map" id="map" viewBox="0 0 440 620" role="img" aria-labelledby="map-t">
-        <title id="map-t">Phone, Tailscale sidecar, Relay, SQLite and Oracle 26ai, relay-speech, Claude Duet and isolated Me-MCP edge, sandbox, relay-proxy, model APIs, and GitHub, Drive and OCI</title>
+        <title id="map-t">iPhone and iPad, Private Tailnet, Relay Cockpit, Local DB and Oracle 26ai, Offline Whisper, Jira and Claude Duet, Isolated OAuth Bridge, Agent Sandbox, Egress Firewall, Model APIs, and GitHub, Drive and Cloud Backups</title>
         <rect class="zone" x="128" y="318" width="184" height="178" rx="14"/>
         <text class="zone-l mono" x="220" y="486" text-anchor="middle">internal network · no direct egress</text>
 
@@ -509,68 +548,68 @@ Session supervisor triggered: switching agent (attempt 1 of 3).</pre>
 
         <g id="nodes">
           <g data-n="phone"><rect x="150" y="18" width="140" height="44" rx="12"/><text x="220" y="45">iPhone · iPad PWA</text></g>
-          <g data-n="ts"><rect x="150" y="104" width="140" height="44" rx="12"/><text x="220" y="131">Tailscale sidecar</text></g>
-          <g data-n="relay"><rect x="142" y="198" width="156" height="52" rx="12"/><text x="220" y="222">Relay</text><text class="sub" x="220" y="238">Hono · Node 22</text></g>
+          <g data-n="ts"><rect x="150" y="104" width="140" height="44" rx="12"/><text x="220" y="131">Private Tailnet</text></g>
+          <g data-n="relay"><rect x="142" y="198" width="156" height="52" rx="12"/><text x="220" y="222">Relay Cockpit</text><text class="sub" x="220" y="238">Hono · Node 22</text></g>
 
-          <g data-n="sqlite"><rect x="6" y="172" width="106" height="48" rx="12"/><text x="59" y="194">SQLite · ADB</text><text class="sub" x="59" y="209">FTS5 + 26ai RAG</text></g>
-          <g data-n="speech"><rect x="6" y="242" width="106" height="48" rx="12"/><text x="59" y="264">relay-speech</text><text class="sub" x="59" y="279">whisper · no net</text></g>
+          <g data-n="sqlite"><rect x="6" y="172" width="106" height="48" rx="12"/><text x="59" y="194">Living Memory</text><text class="sub" x="59" y="209">SQLite · 26ai</text></g>
+          <g data-n="speech"><rect x="6" y="242" width="106" height="48" rx="12"/><text x="59" y="264">Offline Voice</text><text class="sub" x="59" y="279">local Whisper</text></g>
 
-          <g data-n="duet"><rect x="326" y="104" width="108" height="44" rx="12"/><text x="380" y="131">Claude Duet</text></g>
-          <g data-n="mcp"><rect x="326" y="176" width="108" height="48" rx="12"/><text x="380" y="198">Me-MCP edge</text><text class="sub" x="380" y="213">OAuth · mcp.sock</text></g>
-          <g data-n="ext"><rect x="326" y="242" width="108" height="48" rx="12"/><text x="380" y="264">External APIs</text><text class="sub" x="380" y="279">GitHub·Drive·OCI</text></g>
+          <g data-n="duet"><rect x="326" y="104" width="108" height="44" rx="12"/><text x="380" y="123">Jira ↔ Duet</text><text class="sub" x="380" y="138">Jira MCP</text></g>
+          <g data-n="mcp"><rect x="326" y="176" width="108" height="48" rx="12"/><text x="380" y="198">OAuth Bridge</text><text class="sub" x="380" y="213">isolated edge</text></g>
+          <g data-n="ext"><rect x="326" y="242" width="108" height="48" rx="12"/><text x="380" y="264">Ship &amp; Archive</text><text class="sub" x="380" y="279">GitHub·Drive·OCI</text></g>
 
-          <g data-n="sandbox"><rect x="142" y="336" width="156" height="52" rx="12"/><text x="220" y="359">Sandbox</text><text class="sub" x="220" y="375">agy · claude · ACP</text></g>
-          <g data-n="proxy"><rect x="150" y="424" width="140" height="44" rx="12"/><text x="220" y="451">relay-proxy</text></g>
+          <g data-n="sandbox"><rect x="142" y="336" width="156" height="52" rx="12"/><text x="220" y="359">Agent Sandbox</text><text class="sub" x="220" y="375">Antigravity · Claude</text></g>
+          <g data-n="proxy"><rect x="150" y="424" width="140" height="44" rx="12"/><text x="220" y="451">Egress Firewall</text></g>
           <g data-n="models"><rect x="140" y="542" width="160" height="44" rx="12"/><text x="220" y="569">Gemini · Claude APIs</text></g>
         </g>
 
         <circle id="packet" r="5.5" cx="220" cy="62"/>
       </svg>
-      <p class="map-cap mono" aria-live="polite"><span id="map-n">01</span> / 07 · <span id="map-l">Tailnet only</span></p>
+      <p class="map-cap mono" aria-live="polite"><span id="map-n">01</span> / 07 · <span id="map-l">Private by default</span></p>
     </aside>
 
     <ol class="stops">
-      <li class="stop" data-nodes="phone,ts" data-route="e-pt" data-label="Tailnet only">
-        <p class="mono stop-hop">phone → tailscale</p>
-        <h3>It only exists on my private network.</h3>
-        <p>The main app is served over HTTPS through a Tailscale sidecar on my tailnet. Zero host ports are published, so existing Nginx sites stay untouched. No password either: the sidecar injects <code>Tailscale-User-Login</code> and the relay accepts exactly one allowed user.</p>
-        <ul class="tags"><li>Tailscale Serve</li><li>Identity header</li><li>Zero host ports</li></ul>
+      <li class="stop" data-nodes="phone,ts" data-route="e-pt" data-label="Private by default">
+        <p class="mono stop-hop">phone → private tailnet</p>
+        <h3>The main cockpit exists only on my private network.</h3>
+        <p>Relay is served over encrypted HTTPS inside my Tailscale network with zero public host ports published. Existing sites on the VM stay untouched, and identity verification happens at the network edge.</p>
+        <ul class="tags"><li>Tailscale HTTPS</li><li>Identity auth</li><li>Zero host ports</li></ul>
       </li>
-      <li class="stop" data-nodes="ts,relay,sqlite,speech" data-route="e-pt,e-tr,e-rs,e-rv" data-label="Written down first">
-        <p class="mono stop-hop">tailscale → relay → sqlite · speech</p>
-        <h3>Logged first — voice stays offline on the VM.</h3>
-        <p>Hono on Node 22 shares the sidecar's loopback and writes every event, approval, task step and message to SQLite WAL + FTS5 before streaming it. Optional Oracle Autonomous DB 26ai indexes semantic chunks. Voice clips go over a private Unix socket to <code>relay-speech</code> (<code>whisper.cpp</code> with <code>network_mode: none</code>).</p>
-        <ul class="tags"><li>Hono</li><li>SQLite WAL · FTS5</li><li>Oracle 26ai</li><li>whisper.cpp</li></ul>
+      <li class="stop" data-nodes="duet,mcp,relay" data-route="e-dm,e-mr" data-label="Jira to Relay autopilot">
+        <p class="mono stop-hop">jira → claude duet → oauth bridge → relay</p>
+        <h3>Clear Jira tasks launch Relay automatically.</h3>
+        <p>Claude Duet reads the Jira task, clarifies ambiguities with you, and pushes refined requirements and comments back via Jira MCP. Once clear, Duet calls through a dedicated OAuth 2.1 + PKCE bridge — completely isolated from the main cockpit — to initialize the coding session and attach screenshots.</p>
+        <ul class="tags"><li>Jira MCP</li><li>OAuth 2.1 + PKCE</li><li>Instant revoke</li></ul>
       </li>
-      <li class="stop" data-nodes="relay,sandbox" data-route="e-tr,e-rx" data-label="A fresh sandbox">
-        <p class="mono stop-hop">relay → sandbox</p>
-        <h3>Each session runs in a hardened container.</h3>
-        <p><code>docker run --rm -i</code> runs Antigravity or Claude Code over ACP JSON-RPC as a non-root user on a read-only root filesystem, with all capabilities dropped, 4 GB / 2 CPU / 1024 pids caps, and no Docker socket. Sessions stay warm for 30 minutes (up to 4 at once), with automatic mid-session handoff if one agent hits quota.</p>
-        <ul class="tags"><li>docker run --rm -i</li><li>30m warm pool</li><li>Keep going handoff</li></ul>
+      <li class="stop" data-nodes="ts,relay,sqlite,speech" data-route="e-pt,e-tr,e-rs,e-rv" data-label="Recorded &amp; local first">
+        <p class="mono stop-hop">relay → living memory · offline voice</p>
+        <h3>Every event is logged first. Voice stays on the VM.</h3>
+        <p>Hono on Node 22 records every event, diff, task step and approval to SQLite before streaming it out, while Oracle Autonomous DB adds semantic recall. Voice clips route locally to an air-gapped Whisper container with no internet access.</p>
+        <ul class="tags"><li>Hono · Node 22</li><li>SQLite · Oracle 26ai</li><li>Offline Whisper</li></ul>
       </li>
-      <li class="stop" data-nodes="sandbox,proxy,models" data-route="e-rx,e-xp,e-pm" data-label="Allowed hosts only">
-        <p class="mono stop-hop">sandbox → proxy → model</p>
-        <h3>It can only call the hosts it needs.</h3>
-        <p>Sandboxes live on an internal network with zero direct egress. Traffic leaves only through <code>relay-proxy</code>, which allowlists enabled provider and dev hosts, blocks loopback/private/Tailscale/metadata IPs, and prompts your phone for unknown hosts over a Unix socket. Relay data goes through the HMAC <code>relay-ctl</code> broker with fail-closed secret redaction.</p>
-        <ul class="tags"><li>Egress allowlist</li><li>Live host gate</li><li>relay-ctl broker</li></ul>
+      <li class="stop" data-nodes="relay,sandbox" data-route="e-tr,e-rx" data-label="Isolated sandbox">
+        <p class="mono stop-hop">relay → agent sandbox</p>
+        <h3>Every run lives inside a fresh, hardened container.</h3>
+        <p>Sessions launch as non-root containers on read-only filesystems with dropped capabilities, tight resource caps, no container-control access and zero visibility into <code>.env</code> secrets. If the primary coding engine hits quota, <b>Continuity Engine</b> seamlessly swaps to the backup on the exact same branch.</p>
+        <ul class="tags"><li>Hardened container</li><li>Warm sessions</li><li>Continuity Engine</li></ul>
       </li>
-      <li class="stop" data-nodes="phone,ts,relay,sandbox,proxy,models" data-route="-e-pm,-e-xp,-e-rx,-e-tr,-e-pt" data-label="Back, in order">
-        <p class="mono stop-hop">model → … → phone</p>
-        <h3>Every token comes back in order, even after a drop.</h3>
-        <p>Streamed tokens, tool calls, diffs and verification carousels flow over Server-Sent Events. IndexedDB saves the last event id so switching Wi-Fi to 5G, sleeping Safari, or restarting during a deploy replays cleanly without gaps. When the app is closed, Web Push alerts your lock screen.</p>
-        <ul class="tags"><li>SSE · Last-Event-ID</li><li>IndexedDB</li><li>Auto-resume</li><li>Web Push</li></ul>
+      <li class="stop" data-nodes="sandbox,proxy,models" data-route="e-rx,e-xp,e-pm" data-label="Allowlisted egress">
+        <p class="mono stop-hop">sandbox → egress firewall → model apis</p>
+        <h3>Traffic leaves only through an allowlisted gate.</h3>
+        <p>Sandboxes sit on an internal network with zero direct internet access. Outbound requests must pass the egress firewall, which allows only approved developer and model hosts, blocks private or metadata addresses, and escalates unknown destinations to your phone.</p>
+        <ul class="tags"><li>Internal network</li><li>Host allowlist</li><li>Live host check</li></ul>
       </li>
-      <li class="stop" data-nodes="duet,mcp,relay,sandbox" data-route="e-dm,e-mr,e-rx" data-label="Claude Duet bridge">
-        <p class="mono stop-hop">claude duet → me-mcp edge → relay</p>
-        <h3>Claude Duet enters through its own locked door.</h3>
-        <p>An optional <code>tailscale-mcp</code> or <code>cloudflared-mcp</code> sidecar proxies strictly to <code>mcp.sock</code> — never <code>:8787</code>. OAuth 2.1 + PKCE guards 24 scoped tools, one-time <code>/mcp/uploads/:token</code> links, and per-client daily caps. Internal session calls are marked by object identity (<code>WeakSet</code>) and cannot bypass approvals.</p>
-        <ul class="tags"><li>OAuth 2.1 + PKCE</li><li>Isolated mcp.sock</li><li>24 scoped tools</li><li>Kill switch 503</li></ul>
+      <li class="stop" data-nodes="phone,ts,relay,sandbox,proxy,models" data-route="-e-pm,-e-xp,-e-rx,-e-tr,-e-pt" data-label="Zero-loss streaming">
+        <p class="mono stop-hop">model apis → … → phone</p>
+        <h3>Every token returns in order, even across drops.</h3>
+        <p>Streamed tokens, diffs and Proof Reel carousels ride Server-Sent Events with browser-persisted cursors. Switching Wi-Fi to 5G, sleeping Safari, or restarting during a deploy replays seamlessly without gaps — and Web Push alerts you when a milestone lands.</p>
+        <ul class="tags"><li>SSE replay</li><li>IndexedDB</li><li>Auto-resume</li><li>Web Push</li></ul>
       </li>
-      <li class="stop" data-nodes="relay,ext,sqlite" data-route="e-re,e-rs" data-label="Secrets stay outside">
-        <p class="mono stop-hop">relay → github · drive · oci</p>
-        <h3>Anything leaving the box goes through the relay.</h3>
-        <p>Commits, pushes and PRs use a relay-held GitHub broker so the token never enters a sandbox. Playwright verification media uploads to Google Drive (<code>drive.file</code>). Read-only Google connectors and confirmed-only Gmail sends stay on the relay, while nightly backups and 30-day session archives stream to OCI Object Storage.</p>
-        <ul class="tags"><li>GitHub broker</li><li>Drive API</li><li>OCI Object Storage</li></ul>
+      <li class="stop" data-nodes="relay,ext,sqlite" data-route="e-re,e-rs" data-label="Verified &amp; deployed">
+        <p class="mono stop-hop">relay → github · drive · cloud backup</p>
+        <h3>Proof Reel archived, PR merged, production live.</h3>
+        <p><b>Ship-by-Default</b> commits, opens the PR with recorded proof attached, waits on green CI, squash-merges and watches the live production deploy — while GitHub and Drive credentials stay strictly outside the sandbox and nightly backups archive off-box.</p>
+        <ul class="tags"><li>Ship-by-Default</li><li>Drive Proof Reel</li><li>OCI backups</li></ul>
       </li>
     </ol>
   </div>
@@ -579,13 +618,13 @@ Session supervisor triggered: switching agent (attempt 1 of 3).</pre>
   <section id="locks" class="rl-locks">
     <div class="reveal">
       <p class="eyebrow mono">06 — Safety</p>
-      <h2>Three locks on one folder. <em>I choose</em> how many doors open.</h2>
+      <h2>Three locks on one machine. <em>Autonomy never weakens them.</em></h2>
     </div>
     <div class="locks-grid">
       <div class="nest reveal" aria-label="Three layers of confinement">
-        <div class="ring1"><span class="mono">Lock 1 · container &amp; network isolation</span><p>Only <code>/workspace</code> is mounted into sandboxes. <code>relay-speech</code> runs with <code>network_mode: none</code>, and Me-MCP listens on an isolated socket apart from <code>:8787</code>.</p>
-          <div class="ring2"><span class="mono">Lock 2 · path guard, fences &amp; redactor</span><p>Every path is resolved with <code>realpath</code>. Per-repo <code>.env</code> and hidden-config switches never unlock <code>system-relay-agent</code> (<code>403</code>). External emails are fenced in <code>&lt;&lt;&lt;EMAILS&gt;&gt;&gt;</code>, and broker/MCP output fails closed through the secret redactor.</p>
-            <div class="ring3"><span class="mono">Lock 3 · me</span><p>Tiered approvals, per-session autonomy, instant <code>503</code> MCP kill switch, and human-only confirmation for destructive git actions, unknown hosts and sending Gmail replies.</p></div>
+        <div class="ring1"><span class="mono">Lock 1 · container &amp; network isolation</span><p>Sandboxes see only the active workspace with no direct internet. Voice runs completely air-gapped, and the Claude Duet bridge stands on its own isolated door apart from the main cockpit.</p>
+          <div class="ring2"><span class="mono">Lock 2 · Zero-Secret Vault &amp; untrusted fences</span><p><code>.env</code> files, credentials and Relay's core repository are permanently sealed everywhere. External email content stays quarantined, and every response fails closed through secret redaction.</p>
+            <div class="ring3"><span class="mono">Lock 3 · human authority</span><p>Per-session autonomy, instant global bridge kill switch, live token revocation, and human-only confirmation for destructive data changes, unknown hosts, cost-bearing steps and outgoing emails.</p></div>
           </div>
         </div>
       </div>
@@ -597,18 +636,18 @@ Session supervisor triggered: switching agent (attempt 1 of 3).</pre>
           <button type="button" role="radio" aria-checked="false" data-lv="2">Full auto</button>
           <i class="auto-thumb" aria-hidden="true"></i>
         </div>
-        <p class="auto-note" id="auto-note" aria-live="polite">The default. Reading is free, and everything else waits for a tap.</p>
+        <p class="auto-note" id="auto-note" aria-live="polite">The default for exploratory work. Reading is free, and everything else waits for a tap.</p>
         <ul class="acts-list" id="acts">
-          <li data-run="111"><span>Read, search, <code>git diff</code></span></li>
+          <li data-run="111"><span>Read, search and inspect diffs</span></li>
           <li data-run="011"><span>Edit files in the active repo</span></li>
-          <li data-run="011"><span>Run build, lint and tests</span></li>
+          <li data-run="011"><span>Run build, lint, tests &amp; Proof Reel</span></li>
           <li data-run="011"><span>Install the repo's own dependencies</span></li>
-          <li data-run="011"><span><code>git commit</code> when the change is safe</span></li>
-          <li data-run="001"><span>Add a dependency the repo doesn't declare</span></li>
-          <li data-run="001"><span>Delete files, rewrite history</span></li>
-          <li data-run="001"><span><code>git push</code>, open a PR</span></li>
+          <li data-run="011"><span>Create safe local commits</span></li>
+          <li data-run="001"><span>Push branch &amp; open pull request</span></li>
+          <li data-run="001"><span>Merge on green CI &amp; watch deploy</span></li>
+          <li data-run="000"><span>Read or edit <code>.env</code> / production secrets</span></li>
         </ul>
-        <p class="auto-foot mono">Full auto still runs inside the same sandbox, mounts, path guard and proxy — and never overrides host prompts, global skill saves or MCP limits.</p>
+        <p class="auto-foot mono">Even in Full auto (Ship-by-Default), Zero-Secret Vault keeps secrets permanently sealed and container/egress boundaries stay intact.</p>
       </div>
     </div>
   </section>
@@ -620,14 +659,14 @@ Session supervisor triggered: switching agent (attempt 1 of 3).</pre>
       <h2>Every piece is there for a reason.</h2>
     </div>
     <dl class="stack">
-      <div class="reveal"><dt class="mono">Interface</dt><dd><b>React 19 · Vite · Tailwind CSS v4 · @tanstack/react-virtual · PWA</b><span>Thumb-sized controls, Read Mode, Split View, Liquid Glass dock and inline media carousels built for iPhone portrait and iPad landscape.</span></dd></div>
-      <div class="reveal"><dt class="mono">Review &amp; shells</dt><dd><b>CodeMirror 6 · xterm.js + node-pty · Mermaid · KaTeX · Server Shell</b><span>A real editor, mobile key bar terminal, inline diagrams/math, and an opt-in host shell for nginx, certbot and deploys from a phone.</span></dd></div>
-      <div class="reveal"><dt class="mono">Server &amp; voice</dt><dd><b>Node 22 · TypeScript · Hono · SSE · WebSocket · whisper.cpp</b><span>Typed HTTP + replayable SSE, WebSocket only for terminals, and offline Arm64 speech-to-text over a network-less Unix socket.</span></dd></div>
-      <div class="reveal"><dt class="mono">Data &amp; memory</dt><dd><b>SQLite WAL · better-sqlite3 · FTS5 · Oracle ADB 26ai · IndexedDB</b><span>SQLite stays the exact source of truth; Oracle 26ai adds 1,200-char vector RAG and a <code>[[wikilinks]]</code> property graph.</span></dd></div>
-      <div class="reveal"><dt class="mono">Agents &amp; MCP</dt><dd><b>ACP · Antigravity · Claude Code · Me-MCP (OAuth 2.1 + PKCE)</b><span>Open agent protocol with automatic mid-session handoff, plus 24 scoped Me-MCP tools and one-time upload links for Claude Duet.</span></dd></div>
-      <div class="reveal"><dt class="mono">Isolation</dt><dd><b>Docker · hardened sandbox · relay-proxy · Tailscale · isolated MCP edge</b><span>Security comes from OS mounts, internal networks, a separate MCP Unix socket and a permanently locked self-repo — never prompt promises.</span></dd></div>
-      <div class="reveal"><dt class="mono">Proof &amp; cloud</dt><dd><b>Playwright · Google Drive/Gmail/Calendar/YouTube · OCI · sharp · web-push</b><span>Browser-recorded proof, approval-gated connectors, off-box nightly backups and 30-day session archives, lock-screen alerts and EXIF-stripped images.</span></dd></div>
-      <div class="reveal"><dt class="mono">Operate</dt><dd><b>GitHub Actions · Docker Compose · Vitest · Monitor Benchmarks · Logs</b><span>CI-checked Mermaid architecture docs, on-demand host/SQLite benchmarks, unified MCP/broker audit feed and auto-rollback deploys.</span></dd></div>
+      <div class="reveal"><dt class="mono">Interface</dt><dd><b>React 19 · Vite · Tailwind CSS v4 · PWA</b><span>Thumb-sized controls, Read Mode, Split View, Liquid Glass dock and inline Proof Reel carousels tuned for iPhone and iPad.</span></dd></div>
+      <div class="reveal"><dt class="mono">Review &amp; shells</dt><dd><b>CodeMirror 6 · xterm.js · Mermaid · KaTeX · Server Console</b><span>A real editor, mobile terminal with a quick-key bar, inline diagrams and math, plus a full-screen touch host console.</span></dd></div>
+      <div class="reveal"><dt class="mono">Server &amp; voice</dt><dd><b>Node.js · TypeScript · Hono · SSE · WebSocket · Whisper</b><span>Typed HTTP with zero-loss replay, terminals over WebSocket, and air-gapped Arm64 speech-to-text running privately on the VM.</span></dd></div>
+      <div class="reveal"><dt class="mono">Living Memory</dt><dd><b>SQLite · FTS5 · Oracle Autonomous DB 26ai · IndexedDB</b><span>Fast exact local records paired with cloud vector semantic search and a linked graph of living Markdown <em>Makes</em>.</span></dd></div>
+      <div class="reveal"><dt class="mono">Agents &amp; MCP</dt><dd><b>Antigravity · Claude Code · Claude Duet · Jira MCP · OAuth 2.1</b><span>Multi-engine continuity plus an automated Jira-to-Duet-to-Relay bridge secured with OAuth 2.1 + PKCE and expiring image links.</span></dd></div>
+      <div class="reveal"><dt class="mono">Isolation</dt><dd><b>Docker · hardened sandboxes · egress firewall · Tailscale</b><span>Security lives in OS mounts, internal networks, permanent secret locks and an isolated bridge — never prompt promises.</span></dd></div>
+      <div class="reveal"><dt class="mono">Proof &amp; cloud</dt><dd><b>Playwright · Google Drive · Gmail · Calendar · OCI · Web Push</b><span>Browser-recorded Proof Reel captures, confirmation-gated connectors, nightly off-box backups and lock-screen milestone alerts.</span></dd></div>
+      <div class="reveal"><dt class="mono">Operate</dt><dd><b>GitHub Actions · Docker Compose · Vitest · Monitor · Logs</b><span>CI-checked architecture docs, unified Monitor &amp; Logs, zero-model benchmarks, bounded build cache and auto-rollback deploys.</span></dd></div>
     </dl>
   </section>
 
@@ -638,11 +677,11 @@ Session supervisor triggered: switching agent (attempt 1 of 3).</pre>
       <h2>Building it showed how I work.</h2>
     </div>
     <ol class="traits">
-      <li class="reveal"><b>I write the plan before the code.</b><span>The repo holds 87 numbered specs (plans 01–86) in <code>ai_plan/</code> plus a CI-tested System Guide in <code>docs/architecture/</code> that fails the build if a diagram or decision link drifts.</span></li>
-      <li class="reveal"><b>I don't leave security to a prompt.</b><span>Instructions can be injected or ignored. Mounts, <code>network_mode: none</code>, per-repo <code>403</code> locks, stripped email fences and a tap from me cannot.</span></li>
-      <li class="reveal"><b>I build for the device people actually use.</b><span>WebKit breaking speech recognition, iOS sleeping tabs and a train dropping Wi-Fi are the real tests — so whisper.cpp, AudioWorklet and IndexedDB replay start there.</span></li>
-      <li class="reveal"><b>I don't marry a vendor.</b><span>Gemini and Claude run behind one adapter — when one hits quota mid-task, the relay hands the uncommitted checkout to the other. Claude Duet plugs in over standard OAuth 2.1 MCP.</span></li>
-      <li class="reveal"><b>I want proof, not promises.</b><span>From agents and from myself: Playwright video on UI changes, 10-run host benchmarks, unified audit logs, and auto-rollback deploys that resume running turns.</span></li>
+      <li class="reveal"><b>I clarify first, then automate relentlessly.</b><span>Just like the Jira → Claude Duet → Relay loop: spend ten seconds removing ambiguity up front, then let machines execute, verify and ship cleanly.</span></li>
+      <li class="reveal"><b>I don't leave security to a prompt.</b><span>Instructions can be ignored. Hardened containers, air-gapped audio, permanently sealed <code>.env</code> secrets and human confirmation gates cannot.</span></li>
+      <li class="reveal"><b>I build for the device people actually use.</b><span>Mobile dictation quirks, sleeping browser tabs and train Wi-Fi drops are the real test — so offline Whisper, replayable streams and quick-key terminals start there.</span></li>
+      <li class="reveal"><b>I refuse vendor lock-in.</b><span>Two coding engines sit behind one adapter with automatic mid-branch failover, while Claude Duet and Jira collaborate over open OAuth 2.1 and MCP standards.</span></li>
+      <li class="reveal"><b>I want proof, not promises.</b><span>Recorded Proof Reel video on every UI change, green CI gates, unified audit logs, and self-maintaining deploys that recover automatically.</span></li>
     </ol>
   </section>
 
@@ -665,7 +704,7 @@ Session supervisor triggered: switching agent (attempt 1 of 3).</pre>
   </section>
 </main>
 <footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
-<script src="script.js?v=2"></script>
-<script src="relay.js?v=2"></script>
+<script src="script.js?v=3"></script>
+<script src="relay.js?v=3"></script>
 </body>
 </html>
