@@ -7,8 +7,9 @@
 <meta name="description" content="Khang Phan, senior full-stack engineer in Ho Chi Minh City. Building scalable web apps and AI-powered tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stage.css">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -58,26 +59,54 @@
     </div>
   </section>
 
-  <section id="system-relay-agent" class="feature reveal">
-    <div class="card relay">
-      <div class="relay-text">
-        <p class="eyebrow mono">Flagship · AI application</p>
-        <h3>System Relay Agent</h3>
+  <section id="system-relay-agent" class="stage">
+    <div class="stage-panel">
+      <div class="stage-head">
+        <h2>System Relay Agent</h2>
         <p>A coding cockpit that ships end to end. Signature engines — <b>Continuity Engine</b>, <b>Air-Gapped Voice</b>, <b>Proof Reel</b>, <b>Living Memory</b> and <b>Zero-Secret Vault</b> — pair with <b>Claude Duet</b> for a 100% automated loop: receive a Jira task, clarify requirements and sync Jira via MCP, launch a Relay session, verify visually, merge, and deploy live.</p>
-        <p class="relay-proof">Every UI change ships with evidence. <b>Proof Reel</b> boots headless Chromium in the sandbox, records desktop and mobile proof, streams it inline, and archives it to private Google Drive before production deploy.</p>
-        <ul class="tags"><li>Continuity Engine</li><li>Air-Gapped Voice</li><li>Proof Reel</li><li>Living Memory</li><li>Zero-Secret Vault</li><li>Claude Duet · Jira MCP</li><li>Docker sandboxes</li><li>Playwright</li></ul>
+      </div>
+      <div class="stage-steps" role="tablist" aria-label="The film, and four moments of one ticket">
+        <button type="button" role="tab" id="stage-film" aria-selected="true" aria-controls="stage-view"><b>The film</b><span>One day with Relay, in 1 minute 46.</span></button>
+        <button type="button" role="tab" id="stage-plan" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>asks</b><span>A short plan first, with the two choices only I can make.</span></button>
+        <button type="button" role="tab" id="stage-work" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>works</b><span>Real changes on a branch, readable line by line.</span></button>
+        <button type="button" role="tab" id="stage-approve" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>waits</b><span>In Ask mode, a push stops until I tap Allow.</span></button>
+        <button type="button" role="tab" id="stage-report" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>reports</b><span>What changed, what was checked, and what was not.</span></button>
+      </div>
+      <div class="stage-view" id="stage-view" role="tabpanel" aria-labelledby="stage-film">
+        <div class="stage-film">
+          <video controls playsinline preload="none" poster="assets/relay/film.webp" width="1920" height="1080" aria-label="One day with Relay, a film of 1 minute 46 seconds">
+            <source src="assets/relay/film.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button type="button" class="film-play" aria-label="Watch the film, 1 minute 46 seconds, with sound" hidden><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z"/></svg><b>Watch the film</b><small>1:46</small></span></button>
+        </div>
+        <div class="stage-desk">
+          <img class="on" src="assets/relay/desk-plan-small.webp" srcset="assets/relay/desk-plan-small.webp 1100w, assets/relay/desk-plan.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:70% 62%" alt="Relay on a desktop: a ticket about customers being charged twice, and a short plan with two questions">
+          <img src="assets/relay/desk-work-small.webp" srcset="assets/relay/desk-work-small.webp 1100w, assets/relay/desk-work.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:66% 38%" alt="Relay showing the changed lines in retryQueue.ts, old lines in red and new lines in green">
+          <img src="assets/relay/desk-approve-small.webp" srcset="assets/relay/desk-approve-small.webp 1100w, assets/relay/desk-approve.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:84% 76%" alt="Relay asking to push the branch, with the buttons Other, Deny and Allow">
+          <img src="assets/relay/desk-report-small.webp" srcset="assets/relay/desk-report-small.webp 1100w, assets/relay/desk-report.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:66% 52%" alt="Relay's report: 86 tests passed, the event was sent once, the branch is pushed and the pull request is open">
+        </div>
+        <div class="stage-phone">
+          <img class="on" src="assets/relay/phone-plan.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:50% 55%" alt="The same plan on a phone">
+          <img src="assets/relay/phone-work.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:45% 42%" alt="The phone lists each edited file and the test run">
+          <img src="assets/relay/phone-approve.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:75% 76%" alt="The same question on a phone, with a large Allow button">
+          <img src="assets/relay/phone-report.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:50% 48%" alt="The same report on a phone">
+        </div>
+      </div>
+      <p class="stage-note">The film is animated and its people are made up. The other four are the real app, running an invented ticket.</p>
+    </div>
+    <div class="stage-more">
+      <div>
+        <p>Every UI change ships with evidence. <b>Proof Reel</b> boots headless Chromium in the sandbox, records desktop and mobile proof, streams it inline, and archives it to private Google Drive before production deploy.</p>
         <a class="link" href="https://github.com/kp8997/system-relay-agent" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
-      <div class="term mono" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i><span>relay — agent session</span></div>
-        <pre id="term"></pre>
-      </div>
+      <ul class="tags"><li>Continuity Engine</li><li>Air-Gapped Voice</li><li>Proof Reel</li><li>Living Memory</li><li>Zero-Secret Vault</li><li>Claude Duet · Jira MCP</li><li>Docker sandboxes</li><li>Playwright</li></ul>
+      <a class="explore" href="relay.html">
+        <span class="explore-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><circle class="arc" cx="20" cy="20" r="15"/></svg></span>
+        <span class="explore-text"><span>From Jira ticket to verified deploy — 100% automated.</span> <b>Explore standout features, Claude Duet autopilot &amp; system flow</b></span>
+        <svg class="explore-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
     </div>
-    <a class="explore relay-explore" href="relay.html">
-      <span class="explore-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><circle class="arc" cx="20" cy="20" r="15"/></svg></span>
-      <span class="explore-text"><span>From Jira ticket to verified deploy — 100% automated.</span> <b>Explore standout features, Claude Duet autopilot &amp; system flow</b></span>
-      <svg class="explore-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-    </a>
   </section>
 
   <section id="skills">
@@ -194,19 +223,6 @@
     </div>
   </section>
 
-  <section id="video" class="reveal">
-    <p class="eyebrow mono">Watch</p>
-    <h2>The story in 90 seconds.</h2>
-    <!-- To add your video: set data-src to a YouTube/Vimeo embed URL, or put <video src="assets/intro.mp4"> inside .video -->
-    <div class="video" id="video-slot" data-src="">
-      <!-- <div class="placeholder"><span class="play"></span><p class="mono">Marketing video coming soon</p></div> -->
-      <video class="system-agent-relay" controls playsinline preload="metadata">
-        <source src="assets/system-agent-relay.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </section>
-
   <section id="future" class="split">
     <div class="reveal">
       <p class="eyebrow mono">06 — What's next</p>
@@ -229,6 +245,7 @@
   </section>
 </main>
 <footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
+<script src="stage.js"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stage.css">
 <link rel="stylesheet" href="relay.css?v=3">
 </head>
 <body class="rl-page">
@@ -36,7 +37,7 @@
       <p class="lead">System Relay Agent runs multi-engine coding agents inside isolated sandboxes on my own server, pairs them with a Dual personal workspace and private on-server voice, and teams up with <b>Claude Duet</b> for a <b>100% automated loop</b> — reading a Jira task, clarifying requirements and updating Jira via MCP, initializing a Relay session, verifying visually, and deploying live.</p>
       <div class="cta">
         <a href="#duet" class="btn primary">See the 100% automated flow</a>
-        <a href="#standout" class="btn">Standout features</a>
+        <a href="#watch" class="btn">Watch the film</a>
       </div>
     </div>
 
@@ -66,6 +67,44 @@
       <li><b>2</b><span>coding engines with seamless mid-session handoff</span></li>
       <li><b>3 s</b><span>private on-server voice transcription — audio never leaves the VM</span></li>
     </ul>
+  </section>
+
+  <section id="watch" class="stage">
+    <div class="stage-panel">
+      <div class="stage-head">
+        <h2>See it run.</h2>
+        <p>Start with the film, or follow one ticket from the first question to the report. The same session is open on the desk and on the phone, so either one can answer.</p>
+      </div>
+      <div class="stage-steps" role="tablist" aria-label="The film, and four moments of one ticket">
+        <button type="button" role="tab" id="stage-film" aria-selected="true" aria-controls="stage-view"><b>The film</b><span>One day with Relay, in 1 minute 46.</span></button>
+        <button type="button" role="tab" id="stage-plan" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>asks</b><span>A short plan first, with the two choices only I can make.</span></button>
+        <button type="button" role="tab" id="stage-work" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>works</b><span>Real changes on a branch, readable line by line.</span></button>
+        <button type="button" role="tab" id="stage-approve" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>waits</b><span>In Ask mode, a push stops until I tap Allow.</span></button>
+        <button type="button" role="tab" id="stage-report" aria-selected="false" aria-controls="stage-view" tabindex="-1"><b><i>It </i>reports</b><span>What changed, what was checked, and what was not.</span></button>
+      </div>
+      <div class="stage-view" id="stage-view" role="tabpanel" aria-labelledby="stage-film">
+        <div class="stage-film">
+          <video controls playsinline preload="none" poster="assets/relay/film.webp" width="1920" height="1080" aria-label="One day with Relay, a film of 1 minute 46 seconds">
+            <source src="assets/relay/film.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button type="button" class="film-play" aria-label="Watch the film, 1 minute 46 seconds, with sound" hidden><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z"/></svg><b>Watch the film</b><small>1:46</small></span></button>
+        </div>
+        <div class="stage-desk">
+          <img class="on" src="assets/relay/desk-plan-small.webp" srcset="assets/relay/desk-plan-small.webp 1100w, assets/relay/desk-plan.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:70% 62%" alt="Relay on a desktop: a ticket about customers being charged twice, and a short plan with two questions">
+          <img src="assets/relay/desk-work-small.webp" srcset="assets/relay/desk-work-small.webp 1100w, assets/relay/desk-work.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:66% 38%" alt="Relay showing the changed lines in retryQueue.ts, old lines in red and new lines in green">
+          <img src="assets/relay/desk-approve-small.webp" srcset="assets/relay/desk-approve-small.webp 1100w, assets/relay/desk-approve.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:84% 76%" alt="Relay asking to push the branch, with the buttons Other, Deny and Allow">
+          <img src="assets/relay/desk-report-small.webp" srcset="assets/relay/desk-report-small.webp 1100w, assets/relay/desk-report.webp 1800w" sizes="(max-width:1368px) 74vw, 960px" width="1100" height="720" loading="lazy" decoding="async" style="--at:66% 52%" alt="Relay's report: 86 tests passed, the event was sent once, the branch is pushed and the pull request is open">
+        </div>
+        <div class="stage-phone">
+          <img class="on" src="assets/relay/phone-plan.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:50% 55%" alt="The same plan on a phone">
+          <img src="assets/relay/phone-work.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:45% 42%" alt="The phone lists each edited file and the test run">
+          <img src="assets/relay/phone-approve.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:75% 76%" alt="The same question on a phone, with a large Allow button">
+          <img src="assets/relay/phone-report.webp" width="640" height="1385" loading="lazy" decoding="async" style="--at:50% 48%" alt="The same report on a phone">
+        </div>
+      </div>
+      <p class="stage-note">The film is animated and its people are made up. The other four are the real app, running an invented ticket.</p>
+    </div>
   </section>
 
   <!-- 01 — Why it exists -->
@@ -685,17 +724,6 @@ Continuity Engine triggered: preparing automatic handoff.</pre>
     </ol>
   </section>
 
-  <section id="watch" class="reveal">
-    <p class="eyebrow mono">Watch</p>
-    <h2>See it run.</h2>
-    <div class="video">
-      <video controls playsinline preload="none">
-        <source src="assets/system-agent-relay.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </section>
-
   <section class="contact reveal">
     <h2>Building something with agents?</h2>
     <a class="big" href="https://www.linkedin.com/in/khang-phan-8997kp" target="_blank" rel="noopener">Let's compare notes on LinkedIn</a>
@@ -704,7 +732,8 @@ Continuity Engine triggered: preparing automatic handoff.</pre>
   </section>
 </main>
 <footer><span class="mono">© <span id="yr"></span> Khang Phan</span><span class="mono legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
+<script src="stage.js"></script>
 <script src="relay.js?v=3"></script>
 </body>
 </html>
